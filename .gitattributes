@@ -1,6 +1,0 @@
-# Keep text predictable even when core.autocrlf is enabled.
-* text=auto eol=lf
-*.png binary
-# The verifier checks Git blob IDs for the original bytes, including line endings.
-/assets/BlenderSources/** -text -eol
-/LICENSE -text -eol
