@@ -21,7 +21,7 @@ The [source lock](assets/BlenderSources/sources.lock.json) records the full comm
 ### Individual notices and exclusions
 
 - EL4CTEO's [Blender add-on template manifest](assets/BlenderSources/el4cteo/skills/blender-addon-development/assets/addon_template/blender_manifest.toml) declares `SPDX:GPL-3.0-or-later` for that template. Its placeholder maintainer is sample data. The template is included as a reference and is never installed by this integration.
-- Scenario documentation credits Blender Studio CC-BY examples. The referenced Blender Studio model files, test fixtures and external media are not bundled. The [images](examples/README.md) in this distribution are original renders of two programmatically generated test objects.
+- Scenario documentation credits Blender Studio CC-BY examples. The referenced Blender Studio model files, test fixtures and external media are not bundled. The [window examples](examples/README.md) contain original Blender renders of two test objects. The [stone lantern study](examples/stone-lantern.md) starts with one original AI-generated reference image made with OpenAI image generation. The following views are rendered in Blender from geometry built for this study. No external photographs, texture packs or models were imported.
 - Blender, Unreal Engine, Codex, MCP servers and external services are separate products. Their binaries, accounts and service access are not included. Check the terms of any reference material, fonts, models or textures you supply separately.
 
 ## Verification

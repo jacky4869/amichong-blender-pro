@@ -1,8 +1,20 @@
 # amichong Blender Pro
 
-**v1.0.0** · [繁體中文](README.zh-TW.md) · [Examples](examples/README.md) · [Run the tests](CONTRIBUTING.md) · [Licenses](THIRD_PARTY_NOTICES.md)
+**v1.1.0** · [繁體中文](README.zh-TW.md) · [Examples](examples/README.md) · [Run the tests](CONTRIBUTING.md) · [Licenses](THIRD_PARTY_NOTICES.md)
 
 A Codex skill for building and checking static meshes in Blender for Unreal Engine 5. Review the silhouette, dimensions and handedness of a new model from six angles before spending time on detail. For an existing asset, ask for a specific check or export.
+
+## Japanese stone lantern · A Blender walkthrough
+
+| Reference | Approved blockout | Carved relief | Studio lighting |
+|:---:|:---:|:---:|:---:|
+| ![AI-generated stone lantern](examples/stone-lantern/reference.png) | ![Gray model with square and round openings](examples/stone-lantern/03-blockout.png) | ![Carved lotus petals and fitted grille](examples/stone-lantern/06-relief.png) | ![Granite, moss and warm paper light](examples/stone-lantern/12-master.png) |
+
+[Follow all twelve stages in English](examples/stone-lantern.md). Start with one white-background reference, review six views, then compare the first and revised petals, lighting and mesh. The guide includes prompts and measurements. The project files stay outside the skill.
+
+[Report labels and captions](references/multilingual-output.md) follow your language. You can request a separate language for any deliverable.
+
+## Window frame checks
 
 | Blockout · which side is the latch on? | Separate trim · how does the bevel read? |
 |:---:|:---:|
@@ -13,7 +25,7 @@ A Codex skill for building and checking static meshes in Blender for Unreal Engi
 ## Get started
 
 1. Use Blender **5.3.0** for the tested configuration. Choose a skill-aware agent and either background Blender or an existing, trusted Blender MCP connection. Background tests need no MCP server, API key, or additional add-on.
-2. Extract `amichong-blender-pro-v1.0.0.zip` to a new, short path. A repository checkout works too. The **same folder** must contain [SKILL.md](SKILL.md), `agents/`, `assets/`, `references/` and `scripts/`. Rename a GitHub source archive's outer folder to `amichong-blender-pro` if needed.
+2. Extract `amichong-blender-pro-v1.1.0.zip` to a new, short path. A repository checkout works too. The **same folder** must contain [SKILL.md](SKILL.md), `agents/`, `assets/`, `references/` and `scripts/`. Rename a GitHub source archive's outer folder to `amichong-blender-pro` if needed.
 3. Open a terminal in that folder. If standalone Python is available, run the offline integrity check below. Alternatively use Blender’s bundled Python through the [background tests](CONTRIBUTING.md).
 4. For a trial, point your agent directly at the root `SKILL.md`. For project discovery in Codex, place the entire folder at `.agents/skills/amichong-blender-pro/` under the project. Keep an existing installation separate. If a host lists nested skills too, select **$amichong-blender-pro** explicitly. Bundled guides are reference material.
 5. Work on a saved copy. Put previews, approval records and deliverables in your project. A background process sees only saved data.

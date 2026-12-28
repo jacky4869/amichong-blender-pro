@@ -1,5 +1,11 @@
 # Changelog · 版本紀錄
 
+## v1.1.0
+
+Choose a language per deliverable. Create six-view sheets and before-and-after reports. Follow a Japanese stone lantern from one reference through twelve Blender saves, including carving, procedural granite, lighting and mesh repairs.
+
+依交付對象指定語言，製作六視圖與修正前後報告。新增日式石燈籠英文實作，以一張參考圖和十二個 Blender 存檔階段示範雕刻、程序化花崗岩、照明與網格修正。
+
 ## v1.0.0
 
 First public distribution of the Blender static asset workflow. The release number describes this integration. Upstream projects keep their own version numbers.

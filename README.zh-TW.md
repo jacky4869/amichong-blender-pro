@@ -1,8 +1,20 @@
 # amichong Blender Pro
 
-**v1.0.0** · [English](README.md) · [窗框範例](examples/README.md) · [重跑測試](CONTRIBUTING.md) · [授權與出處](THIRD_PARTY_NOTICES.md)
+**v1.1.0** · [English](README.md) · [窗框範例](examples/README.md) · [重跑測試](CONTRIBUTING.md) · [授權與出處](THIRD_PARTY_NOTICES.md)
 
 這套 Codex 技能協助你在 Blender 製作及檢查 UE5 靜態模型。新模型先用六視圖確認輪廓、尺寸和左右方向，等你同意該版素模後才細化。已有成品可以直接指定檢查或交付範圍。
+
+## Japanese stone lantern · A Blender walkthrough
+
+| Reference | Approved blockout | Carved relief | Studio lighting |
+|:---:|:---:|:---:|:---:|
+| ![AI-generated stone lantern](examples/stone-lantern/reference.png) | ![Gray model with square and round openings](examples/stone-lantern/03-blockout.png) | ![Carved lotus petals and fitted grille](examples/stone-lantern/06-relief.png) | ![Granite, moss and warm paper light](examples/stone-lantern/12-master.png) |
+
+[Follow all twelve stages in English](examples/stone-lantern.md). Start with one white-background reference, review six views, then compare the first and revised petals, lighting and mesh. The guide includes prompts and measurements. The project files stay outside the skill.
+
+[圖說和報告](references/multilingual-output.md)沿用你的語言，也可以為不同交付物分別指定。
+
+## 窗框檢查
 
 | 素模檢視 · 扣件在正面哪一側？ | 獨立窗框測試 · 倒角與布線是否清楚？ |
 |:---:|:---:|
@@ -13,7 +25,7 @@
 ## 安裝與使用
 
 1. 建議使用實測版本 **Blender 5.3.0**。搭配支援技能的代理工具，透過獨立背景 Blender 或已設定且信任的 Blender MCP 操作。背景測試不需要 MCP、API 金鑰或額外安裝外掛。
-2. 將 `amichong-blender-pro-v1.0.0.zip` 解壓到新的短路徑，也可以使用 Git 取得的副本。確認 [SKILL.md](SKILL.md)、`agents/`、`assets/`、`references/` 和 `scripts/` 在同一層。如果下載的是 GitHub 自動產生的原始碼壓縮檔，可將外層目錄改名為 `amichong-blender-pro`。
+2. 將 `amichong-blender-pro-v1.1.0.zip` 解壓到新的短路徑，也可以使用 Git 取得的副本。確認 [SKILL.md](SKILL.md)、`agents/`、`assets/`、`references/` 和 `scripts/` 在同一層。如果下載的是 GitHub 自動產生的原始碼壓縮檔，可將外層目錄改名為 `amichong-blender-pro`。
 3. 在該資料夾開啟終端機。電腦有獨立 Python 時，先執行下方離線校驗。也能直接用 Blender 內建 Python 跑[背景測試](CONTRIBUTING.md)。
 4. 初次試用可直接請代理讀取根目錄的 `SKILL.md`。要讓 Codex 在專案內找到它，可將整個資料夾放到專案的 `.agents/skills/amichong-blender-pro/`。保留其他安裝版本，避免覆蓋。若工具同時列出內附的子技能，請明確指定 **$amichong-blender-pro** 作為整合入口。
 5. 用已存檔的副本開始。將預覽、確認紀錄和交付檔保存在專案裡。獨立背景程序看不到即時場景中未儲存的變更。

@@ -1,4 +1,8 @@
-# Window frame walkthrough · 窗框範例
+# Examples
+
+[Japanese stone lantern · Full walkthrough in English](stone-lantern.md) covers twelve consecutive checkpoints on the same model. For two short, independent regression fixtures, see the window frames below.
+
+## Window frame walkthrough · 窗框範例
 
 [English overview](../README.md) · [繁體中文說明](../README.zh-TW.md) · [Reproduce the renders / 重跑測試](../CONTRIBUTING.md)
 

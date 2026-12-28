@@ -3,14 +3,18 @@ name: amichong-blender-pro
 description: Model and check Blender static meshes for UE5. Use for reference-based props, modular architecture, six-view blockout review, UVs, baking, LOD and FBX checks. 使用 Blender MCP 或 Blender Python 製作、細化及驗收靜態模型。適用於參考圖還原、素模確認、硬表面道具、建築模組、UV、烘焙及匯出檢查。純概念問答不操作場景。
 license: GPL-3.0-or-later. See LICENSE and THIRD_PARTY_NOTICES.md for bundled material.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # amichong Blender Pro
 
 從本檔所在目錄載入 scripts、references 和 assets/BlenderSources。建模成果、六視圖與確認紀錄存放於本次工作專案，不寫入技能目錄。不同專案或版本不可沿用確認紀錄。
 
-Reply in the user's language. 使用者以中文溝通時預設使用繁體中文，保留 Blender 和 Unreal 的英文介面名。優先遵守本次指定範圍。只要是新建模型、重做外型或改變主要方向，就先做簡單素模，交給使用者親自確認。單純檢查、UV、烘焙、已有成品的小修或按指定設定匯出，限縮在該工作，不重做素模。
+Follow the user's language and writing system in the conversation and all user-facing outputs. Honor explicit language choices separately for each deliverable. For mixed-language input, follow the actual request and conversation context. Preserve Simplified or Traditional Chinese as used.
+
+對話、標題、確認問題、六視圖和修正前後圖片標註、QA 表、修正建議、交付摘要及 Markdown、HTML、PDF 內文都適用。保留 Blender 和 Unreal 英文介面名、原始識別碼、數值、單位與機器狀態。下文中文為示例，請按選定語言表達。輸出前讀[多語系輸出規範](references/multilingual-output.md)。參考[日式石燈籠英文實作](examples/stone-lantern.md)可查看從素模、雕刻、材質、照明到修正複查的過程。範例使用英文，不改變本次交付語言，也不能替代使用者確認。
+
+優先遵守本次指定範圍。只要是新建模型、重做外型或改變主要方向，就先做簡單素模，交給使用者親自確認。單純檢查、UV、烘焙、已有成品的小修或按指定設定匯出，限縮在該工作，不重做素模。
 
 ## 統一入口
 
@@ -35,12 +39,12 @@ Reply in the user's language. 使用者以中文溝通時預設使用繁體中�
 1. 先讀 [造型和方向](references/modeling.md) 的素模段落。以少量基本形體、輪廓曲線、大開口及主要部件表達比例和方向。只用中性灰 Solid 或無貼圖灰模，保留可編輯參數。不要做精細倒角、螺絲、刻線、精雕、材質、UV、烘焙、LOD 或最終輸出。不可先在背景偷偷做完細模。
 2. 定義正面、上方、左右手性與功能方向。標出正面對應世界軸及可辨識特徵，例如把手位於「站在正面看」的哪一側、門軸與開啟方向。若物件過度對稱，用獨立的方向標記或圖片註記，排除在尺寸和輸出外。
 3. 實際量測素模外框，與參考圖比對比例、輪廓、負空間及地面接觸。用 look 的 angles、solid 拍正、背、左、右、頂、斜視，另拍最接近參考圖的角度。用 target 限定本版。背景模式優先用 [preview.py](scripts/preview.py) 產生六張正交圖，參數見造型和方向。確實檢視並向使用者展示可看的預覽或提供可開啟的素模與視圖，不能只報程式成功。若無法顯示，說明缺少哪項證據並停在此階段。
-4. 附上精簡確認單，例如「素模 v01｜寬 × 深 × 高｜正面 −Y、上方 +Z｜面向正面時把手在右｜待確認項目」。詢問「這版外型、比例和朝向可以嗎？確認後我再做高精度模型。」**立即結束本輪，等待使用者答覆。** 自動 QA、時間經過或其他代理的判斷都無法代替使用者確認。
+4. 用對話語言附上精簡確認單，例如「素模 v01｜寬 × 深 × 高｜正面 −Y、上方 +Z｜面向正面時把手在右｜待確認項目」。詢問「這版外型、比例和朝向可以嗎？確認後我再做高精度模型。」**立即結束本輪，等待使用者答覆。** 自動 QA、時間經過或其他代理的判斷都無法代替使用者確認。
 5. 意見含修改（即使同時說『可以，但…』）時，僅修素模，遞增版號，重拍並等待新確認。多件資產只細化已通過者。若後續需要改大輪廓、鏡像或改正面，回到此階段。
 
 ## 第二階段　已確認才進行高精度建模
 
 - 從核准版複製可編輯工作件，沿用其尺寸、方向、Pivot 及構圖，隱藏或隔離重疊版本。依 [造型和方向](references/modeling.md) 做截面、接合、製造細節，再做表面。需要直角框、陣列定位或圓弧精度時使用 [precision.py](scripts/precision.py)。
 - 每完成主要結構、次要結構、表面各檢查一次。固定比較視角，檢查灰模、Wireframe、局部特寫與斜光反射。逐項記錄差異，先修正再重拍。同一問題反覆無改善時改用另一種結構或呈報限制，不做無效迴圈。範圍內自主推進，不另加人工關卡。
-- 需要遊戲交付時讀 [UE5 與驗收](references/ue5-qa.md)。依需求做高低模、UV、PBR、烘焙或匯出，不擅自上傳、使用付費生成服務或更換 MCP。用 [asset_qa.py](scripts/asset_qa.py) 檢查指定 Mesh。對應需求尚未驗證的欄位一律保留「未驗證」。
+- 需要遊戲交付時讀 [UE5 與驗收](references/ue5-qa.md)。依需求做高低模、UV、PBR、烘焙或匯出，不擅自上傳、使用付費生成服務或更換 MCP。用 [asset_qa.py](scripts/asset_qa.py) 檢查指定 Mesh。缺少證據的欄位以交付語言標明未驗證及原因。
 - 交付預覽、細節圖及適用的檔案，列出核准版、本次改動、尺寸與方向、實測三角面數、異常及未驗證項目。區分 Blender 內檢查、FBX 回讀、UE5 實機匯入三種證據。
