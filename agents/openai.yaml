@@ -1,0 +1,4 @@
+interface:
+  display_name: "amichong Blender Pro"
+  short_description: "Blender 六視圖素模確認 · UE5 static mesh QA"
+  default_prompt: "Use $amichong-blender-pro to make a six-view blockout from my reference and wait for my approval of the shape and orientation before detailing."
