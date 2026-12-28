@@ -6,11 +6,15 @@ A Codex skill for building and checking static meshes in Blender for Unreal Engi
 
 ## Japanese stone lantern · A Blender walkthrough
 
+**[Open the interactive stone lantern tutorial](https://jacky4869.github.io/amichong-blender-pro/)** · [Read the illustrated guide](examples/stone-lantern.md)
+
 | Reference | Approved blockout | Carved relief | Studio lighting |
 |:---:|:---:|:---:|:---:|
 | ![AI-generated stone lantern](examples/stone-lantern/reference.png) | ![Gray model with square and round openings](examples/stone-lantern/03-blockout.png) | ![Carved lotus petals and fitted grille](examples/stone-lantern/06-relief.png) | ![Granite, moss and warm paper light](examples/stone-lantern/12-master.png) |
 
-[Follow all twelve stages in English](examples/stone-lantern.md). Start with one white-background reference, review six views, then compare the first and revised petals, lighting and mesh. The guide includes prompts and measurements. The project files stay outside the skill.
+Follow 12 stages from a single white-background reference image to the final Blender render. Inspect the six blockout views and drag the sliders in eight comparisons. Try the [lighting comparison](https://jacky4869.github.io/amichong-blender-pro/#compare-light) to see how softening the glow brings back the paper grain.
+
+The guide includes prompts and measurements. The project files stay outside the skill.
 
 [Report labels and captions](references/multilingual-output.md) follow your language. You can request a separate language for any deliverable.
 
@@ -21,6 +25,34 @@ A Codex skill for building and checking static meshes in Blender for Unreal Engi
 | ![Gray window blockout with latch](examples/06_three_quarter.png) | ![MatCap and wireframe inspection of a profiled frame](examples/trim-review.png) |
 
 [See the six-view card and FBX measurements](examples/README.md). The two samples were generated in Blender from independent test meshes.
+
+## Why this project exists
+
+AI-assisted 3D modeling can produce impressive results,
+but game development requires more than visually appealing geometry.
+
+Artists need control over proportions, orientation, topology,
+UV layouts, materials, and export consistency.
+
+amichong Blender Pro brings these requirements into a
+structured, human-in-the-loop workflow for Codex.
+
+The project aims to make AI-assisted 3D asset creation
+more predictable, transparent, and accessible to independent
+game developers, technical artists, and small studios.
+
+### What makes it different
+
+- Human approval before detailed modeling.
+- Version-specific review records and protected originals.
+- Ten production checks for static mesh workflows.
+- Reproducible local tests without additional API keys.
+- Multilingual reports and visual documentation.
+- Integration of existing open-source Blender tools
+  into a unified Codex workflow.
+
+The goal is to help creators retain artistic control
+while reducing repetitive technical work.
 
 ## Get started
 

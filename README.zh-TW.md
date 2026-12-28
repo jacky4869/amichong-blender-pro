@@ -4,13 +4,17 @@
 
 這套 Codex 技能協助你在 Blender 製作及檢查 UE5 靜態模型。新模型先用六視圖確認輪廓、尺寸和左右方向，等你同意該版素模後才細化。已有成品可以直接指定檢查或交付範圍。
 
-## Japanese stone lantern · A Blender walkthrough
+## 用 Blender 製作日式石燈籠
 
-| Reference | Approved blockout | Carved relief | Studio lighting |
+**[開啟日式石燈籠互動教學（英文）](https://jacky4869.github.io/amichong-blender-pro/)** · [閱讀圖文教學（英文）](examples/stone-lantern.md)
+
+| 參考圖 | 已確認的素模 | 蓮瓣浮雕 | 棚拍燈光 |
 |:---:|:---:|:---:|:---:|
-| ![AI-generated stone lantern](examples/stone-lantern/reference.png) | ![Gray model with square and round openings](examples/stone-lantern/03-blockout.png) | ![Carved lotus petals and fitted grille](examples/stone-lantern/06-relief.png) | ![Granite, moss and warm paper light](examples/stone-lantern/12-master.png) |
+| ![AI 生成的日式石燈籠參考圖](examples/stone-lantern/reference.png) | ![正面有方窗、右側有圓窗的灰色素模](examples/stone-lantern/03-blockout.png) | ![雕出蓮瓣並裝上窗格的石燈籠](examples/stone-lantern/06-relief.png) | ![花崗岩與青苔表面，窗紙透出暖光](examples/stone-lantern/12-master.png) |
 
-[Follow all twelve stages in English](examples/stone-lantern.md). Start with one white-background reference, review six views, then compare the first and revised petals, lighting and mesh. The guide includes prompts and measurements. The project files stay outside the skill.
+從一張白底參考圖到 Blender 最終渲染，依序查看 12 個製作階段。你可以先看素模六視圖，再從 8 組對照圖中任選一組，拖曳滑桿比較差異。試試[燈光修正前後對比](https://jacky4869.github.io/amichong-blender-pro/#compare-light)，看看光線調柔後，窗紙的纖維如何重新顯現。
+
+圖文教學附有提示詞和量測數據。建模專案檔另行保存，未收錄在技能套件中。
 
 [圖說和報告](references/multilingual-output.md)沿用你的語言，也可以為不同交付物分別指定。
 
@@ -21,6 +25,27 @@
 | ![右側有扣件的窗框素模](examples/06_three_quarter.png) | ![窗框截面 MatCap 與線框檢查](examples/trim-review.png) |
 
 [查看六視圖確認單與 FBX 回讀數據](examples/README.md)。兩個示例均由 Blender 生成，分別測試素模方向與截面精度。
+
+## 為什麼要做這個專案？
+
+AI 輔助建模可以做出令人驚豔的 3D 模型，但要把模型用在遊戲裡，光看外觀還不夠。
+
+美術人員需要掌握模型的比例、朝向、拓撲、UV 配置和材質，也要確保匯出前後的結果一致。
+
+amichong Blender Pro 將這些需求整合進 Codex 的建模流程，讓創作者在關鍵階段做決定。
+
+我們希望獨立遊戲開發者、技術美術人員和小型工作室都能輕鬆上手，看得懂 AI 做了哪些修改，也能預期每個階段的成果。
+
+### 這套流程有什麼不同？
+
+- 先從六個角度檢視素模，等你確認外型、比例和朝向後才細化。
+- 確認紀錄對應到特定版本，後續修改會保留原件。
+- 提供十項針對靜態網格的製作檢查。
+- 隨附測試可以在本機重跑，無須額外的 API 金鑰。
+- 報告、圖說和操作紀錄支援多種語言。
+- 將現有的開源 Blender 工具整合到同一套 Codex 工作流程中。
+
+我們希望減少重複的技術工作，讓創作者保有美術決策權。
 
 ## 安裝與使用
 
