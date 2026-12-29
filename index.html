@@ -1,152 +1,96 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Follow a Japanese stone lantern through 12 Blender saves. Drag across the renders to compare the carving, materials, light and mesh repairs.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Inspect a Japanese stone lantern made in Blender. Compare two editions, follow 13 saved stages and slide between nine repairs.">
+<title>Japanese stone lantern · v02 — amichong Blender Pro</title>
+<link rel="icon" href="data:,">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Japanese stone lantern — A Blender field guide · amichong</title>
-  <link rel="stylesheet" href="guide.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='7' fill='%23243e33'/%3E%3Cpath d='M24 6v5M7 17q8-1 17-7 9 6 17 7M10 19h28M17 20v9h14v-9M13 30h22M22 31v8M26 31v8M16 40h16' stroke='%23f6f4e9' stroke-width='2.8' fill='none'/%3E%3C/svg%3E">
-  <script src="guide.js" defer></script>
+<link rel="stylesheet" href="v02/guide.css">
 </head>
-<body id="top">
-<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
-  <symbol viewBox="0 0 24 24" id="arrow"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
-  <symbol viewBox="0 0 24 24" id="split"><path d="M12 3v18m-5-6-3-3 3-3m10 0 3 3-3 3"/></symbol>
-  <symbol viewBox="0 0 24 24" id="external"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-  <symbol viewBox="0 0 24 24" id="zoom"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
-  <symbol viewBox="0 0 24 24" id="wide"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
-  <symbol viewBox="0 0 24 24" id="exit"><path d="M5 5l14 14M5 19 19 5"/></symbol>
-  <symbol viewBox="0 0 28 20" id="chev"><path d="m9 4-6 6 6 6M19 4l6 6-6 6"/></symbol>
-  <symbol viewBox="0 0 48 48" id="crest"><path d="M24 4c3 3 3 5 0 7-3-2-3-4 0-7ZM4 17q8 2 17-6h6q9 8 17 6l-3 4H7ZM16 21v10h16V21m-16 5h16m-11-5v10m6-10v10M12 31h24l-3 3H15Zm10 3-1 7m5-7 1 7m-10 0h14l3 3H14Z"/></symbol>
-</svg>
+<body id="top" data-old="frames/">
 <a class="skip" href="#build">Skip to the build</a>
-<header>
- <div class="wrap mast">
-  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#crest"/></svg><span>amichong <em>Blender Pro</em></span></a>
-  <nav aria-label="Guide"><a href="#build">The build</a><a href="#compare">Compare</a><a href="#review">Mesh review</a></nav>
-  <a class="repo" href="https://github.com/jacky4869/amichong-blender-pro" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
- </div>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="seal" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="currentColor"/><g fill="none" stroke="#f8f6ef" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M24 6q-5 6 0 7q5-1 0-7Zm-4 8h8q5 5 11 4l-3 3H12l-3-3q6 1 11-4ZM17 21v8m14-8v8m-17 0h20m-16 0 3 3h6l3-3M22 32v5m4-5v5m-8 2 2-2h8l2 2H18"/></g><path fill="#f8bd71" d="M21 23h6v4h-6z"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="both" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<header class="wrap">
+<a class="brand" href="#top"><svg aria-hidden="true"><use href="#seal"/></svg>amichong <span>Blender Pro</span></a>
+<nav aria-label="Field guide"><a href="#build">The build</a><a href="#compare">Repairs</a><a href="#review">Inspection</a><a class="archive" href="v01.html">v01 archive ↗</a></nav>
 </header>
 <main>
- <section class="intro wrap" aria-labelledby="headline">
-  <div class="introText">
-    <p class="kicker"><span></span> Blender field guide &nbsp; / &nbsp; 01</p>
-    <h1 id="headline">Japanese<br>stone lantern</h1>
-    <p class="deck">From a single reference to a working light. Follow the build in Blender, from the first stone steps to the warm glow behind the grille.</p>
-    <div class="actions">
-      <a class="primary" href="#build">Start the build <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
-      <a class="textLink" href="#compare"><svg aria-hidden="true"><use href="#split"/></svg> Compare repairs</a>
-    </div>
-    <div class="credits"><span>12 stages</span><span>6 review views</span><span>Blender 5.3.0</span></div>
-  </div>
-  <figure class="leadImage">
-    <div class="swipe hero" id="hero">
-      <img class="later" src="frames/12-master.png" alt="Granite lantern with a mossy roof and warm paper light" fetchpriority="high" width="788" height="1182">
-      <img class="earlier" src="frames/03-blockout.png" alt="The approved gray blockout with two open windows" fetchpriority="high" width="880" height="1320">
-      <div class="divider"><span><svg aria-hidden="true"><use href="#chev"/></svg></span></div>
-      <input type="range" aria-label="Blockout on the left and studio master on the right" min="0" max="100" value="48" aria-describedby="dragHelp">
-    </div>
-    <figcaption id="dragHelp"><span>Blockout</span><span class="drag"><svg aria-hidden="true"><use href="#split"/></svg> Drag to compare</span><span>Studio master</span></figcaption>
-  </figure>
- </section>
- <noscript><div class="wrap">This guide uses JavaScript for image comparisons. You can also <a href="https://github.com/jacky4869/amichong-blender-pro/blob/v1.1.0/examples/stone-lantern.md">read the illustrated tutorial on GitHub</a>.</div></noscript>
- <section id="build" class="paper">
-  <div class="wrap area">
-    <div class="lineheading">
-      <div><p class="kicker"><span></span>01 &nbsp; / &nbsp; Process</p><h2>The build</h2></div>
-      <div class="links">
-        <button type="button" id="source" class="textLink">View reference <svg aria-hidden="true"><use href="#zoom"/></svg></button>
-        <button type="button" id="six" class="textLink">Six views <svg aria-hidden="true"><use href="#wide"/></svg></button>
-      </div>
-    </div>
-    <div class="track" aria-label="Choose a saved stage" role="group" id="track"></div>
-    <div class="stepGrid">
-      <button type="button" class="stepArt" id="stepArt" aria-label="Enlarge this stage">
-        <img id="stageImage" loading="lazy" src="frames/01-base.png" alt="Octagonal base and tapered shaft" width="440" height="660">
-        <span class="enlarge"><svg aria-hidden="true"><use href="#zoom"/></svg></span>
-      </button>
-      <div class="guideBody">
-        <div class="pager">
-          <span class="counter" id="stageCount"></span>
-          <div><button id="prev" aria-label="Previous stage" type="button" class="iconButton"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg></button><button id="next" aria-label="Next stage" type="button" class="iconButton"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
-        </div>
-        <div aria-live="polite" aria-atomic="true">
-          <h3 id="stageTitle"></h3>
-          <p id="operation"></p>
-          <p id="check"></p>
-        </div>
-        <dl class="stats"><div><dt>Height</dt><dd id="height"></dd></div><div><dt>Triangles</dt><dd id="triangles"></dd></div></dl>
-        <div class="stepFooter"><a id="related" class="textLink" href="#compare">Compare the studio setup</a></div>
-      </div>
-    </div>
-    <details class="prompt"><summary>Try the prompt for this stage</summary><blockquote id="prompt"></blockquote></details>
-  </div>
- </section>
- <section id="compare" class="pine">
-  <div class="wrap area">
-    <p class="kicker"><span></span>02 &nbsp; / &nbsp; Comparisons</p>
-    <div class="lineheading"><h2>Before &amp; after</h2><p>Choose a pair, then drag the divider or use the arrow keys.</p></div>
-    <div class="pairList" id="pairList" role="group" aria-label="Choose a comparison"></div>
-    <div class="pairGrid">
-      <figure>
-        <div class="swipe board" id="board">
-          <img class="later" loading="lazy" src="frames/lamp-after.png" alt="Balanced glow">
-          <img class="earlier" loading="lazy" src="frames/lamp-before.png" alt="Bright paper centre">
-          <div class="divider"><span><svg aria-hidden="true"><use href="#chev"/></svg></span></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Show more of the before image" aria-describedby="pairLabels">
-        </div>
-        <figcaption id="pairLabels"><span id="labelBefore"></span><span id="labelAfter"></span></figcaption>
-      </figure>
-      <div class="explain">
-       <div aria-live="polite" aria-atomic="true">
-        <p class="counter" id="pairCount"></p>
-        <h3 id="pairHeading"></h3>
-        <p id="pairNote"></p>
-        <p id="pairWatch"></p>
-       </div>
-       <div class="pairActions"><button id="enlargePair" class="textLink" type="button"><svg aria-hidden="true"><use href="#wide"/></svg> Enlarge</button><button id="reset" class="textLink" type="button">Reset split</button></div>
-      </div>
-    </div>
-  </div>
- </section>
- <section id="review" class="wrap area">
-  <div class="lineheading">
-   <div><p class="kicker"><span></span>03 &nbsp; / &nbsp; Studio master</p><h2>Mesh review</h2></div>
-   <a class="textLink" href="https://github.com/jacky4869/amichong-blender-pro/blob/v1.1.0/examples/stone-lantern.md" target="_blank" rel="noopener noreferrer">Open the written guide <svg aria-hidden="true"><use href="#external"/></svg></a>
-  </div>
-  <div class="reviewGrid">
-   <div class="reviewText">
-    <p>Reopening the master confirmed the approved silhouette and orientation. The square window faces −Y, the circle faces +X and the lantern stands on Z = 0.</p>
-    <dl class="audit">
-     <div><dt>Width × depth × height</dt><dd>556 × 556 × 1,500 mm</dd></div>
-     <div><dt>Closed meshes</dt><dd>31</dd></div>
-     <div><dt>Vertices</dt><dd>136,697</dd></div>
-     <div><dt>Triangles</dt><dd>273,278</dd></div>
-     <div><dt>Contact planes</dt><dd>23 pairs</dd></div>
-     <div><dt>Largest measured axis gap</dt><dd>0.0001 mm</dd></div>
-    </dl>
-   </div>
-   <div>
-    <div class="inspection">
-     <button type="button" data-inspect="wire"><img loading="lazy" src="frames/wire.png" alt="Evaluated wireframe" width="580" height="580"><span>Wireframe <svg aria-hidden="true"><use href="#zoom"/></svg></span></button>
-     <button type="button" data-inspect="reflection"><img loading="lazy" src="frames/reflection.png" alt="Reflection check on the model" width="580" height="580"><span>Reflection <svg aria-hidden="true"><use href="#zoom"/></svg></span></button>
-    </div>
-    <p class="nota">EL4CTEO and Scenario reported no errors or skipped geometry checks in the final run. Review the flat caps, opposing contact faces and missing UV maps before adapting the model for a game. Baking, FBX export and Unreal Engine import were outside this exercise.</p>
-   </div>
-  </div>
- </section>
+<section class="wrap intro" aria-labelledby="title">
+<div class="opening">
+<div class="eyebrow">Blender field guide <i></i> v02</div>
+<h1 id="title">Japanese<br><em>stone lantern</em></h1>
+<p class="lead">One reference, two finished lanterns. Follow the carving of the lotus, the weathering of granite and the light behind the paper.</p>
+<div class="actions"><a class="primary" href="#build">Follow the build <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a><button class="link" id="reference">View reference ↗</button></div>
+</div>
+<div class="selector">
+<h2 class="smallLabel">Compare the editions</h2>
+<div class="choices" id="versions" role="group" aria-label="Choose an edition comparison"></div>
+<p id="versionNote" aria-live="polite"></p>
+</div>
+<div class="plate heroPlate" id="hero"></div>
+</section>
+<noscript><p class="wrap">Turn on JavaScript for the interactive controls. See the <a href="frames/12-master.png">original v01 image</a> and <a href="v02/full.png">v02 studio image</a>.</p></noscript>
+<section id="build" class="sand">
+<div class="wrap section">
+<div class="heading"><div><div class="eyebrow">01 <i></i> The build</div><h2>From clay to dusk</h2></div><div class="links"><button class="link" id="trials">Shape trials ↗</button><button class="link" id="six">Six approval views ↗</button></div></div>
+<details class="pre"><summary>Before stage 00 <span>How the artist chose the blockout</span></summary>
+<div class="preGrid"><div><h3>Build from the floor up</h3><p>The white-background reference was generated with OpenAI image generation. All subsequent views come from Blender or from measuring the rendered masks. The 1,500 mm height is an estimate. Set the floor to Z = 0 and use +Z for up.</p>
+<table><thead><tr><th>Clay save</th><th>Height</th><th>Triangles</th></tr></thead><tbody><tr><td>01-base</td><td>745 mm</td><td>824</td></tr><tr><td>02-chamber</td><td>1,100 mm</td><td>1,240</td></tr><tr><td>Toro-v02</td><td>1,500 mm</td><td>2,772</td></tr></tbody></table></div>
+<div><h3>Choose the right footprint</h3><p>The first revision widened the seat. The next improved the roof but left unequal spans across the base. Restoring a regular octagon lowered the overlap from 96.08% to 95.59%. The artist preferred the symmetry.</p><p>Check the 170 mm square front opening and the 128 mm round side port. The artist approved the shape, proportions and orientation of v02 and confirmed solid walls at left and rear. That approval applies to this blockout alone.</p></div></div>
+</details>
+<div class="lesson">
+<div id="track" role="group" aria-label="Choose a saved stage"></div>
+<div class="stage"><button type="button" id="enlargeStage" aria-label="Enlarge the current render"><img id="art" alt="" src="v02/00-approved.png" loading="lazy"><span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span></button>
+<div class="controls"><button id="prev" class="round" aria-label="Previous save"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button><span id="save"></span><button id="next" class="round" aria-label="Next save"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></div></div>
+<div class="lessonText"><div id="stepCopy" aria-live="polite"><div class="smallLabel" id="stepNo"></div><h3 id="stepTitle"></h3><p id="action"></p><h4>What to check</h4><p id="check"></p></div>
+<a class="link" id="related" href="#compare">See the repair</a>
+<details id="promptBox"><summary>Try a prompt for this stage</summary><blockquote id="prompt"></blockquote></details>
+</div></div>
+<p class="footnote">The filenames identify the original Blender saves. This guide contains their renders and measurements. The prompts are examples for your own project.</p>
+</div>
+</section>
+<section id="compare" class="pine">
+<div class="wrap section">
+<div class="heading"><div><div class="eyebrow">02 <i></i> Before and after</div><h2>Nine repairs, up close</h2></div><p>Each pair shows a change within v02. Drag across the image or focus the divider and use the arrow keys.</p></div>
+<div id="repairs" role="group" class="choices" aria-label="Choose a repair"></div>
+<div class="comparison"><div class="plate" id="board"></div><div class="repairText" aria-live="polite"><div class="smallLabel" id="pairNo"></div><h3 id="pairTitle"></h3><p id="change"></p><h4>Look closer</h4><p id="observe"></p><a href="#build" id="backStage" class="link">Go to the save ↑</a></div></div>
+</div>
+</section>
+<section id="review" class="wrap section">
+<div class="heading"><div><div class="eyebrow">03 <i></i> Inspection</div><h2>Check the hidden sides</h2></div><button class="link" id="delivered">Original v01 render ↗</button></div>
+<div id="inspections" role="group" aria-label="Choose an inspection" class="choices"></div>
+<p id="galleryText"></p><div id="gallery"></div>
+<div class="dataGrid">
+<div><h3>What changed?</h3>
+<table><thead><tr><th>Studio masters</th><th>v01</th><th>v02</th></tr></thead><tbody>
+<tr><td>Span in mm</td><td>556</td><td>621.294</td></tr>
+<tr><td>Triangles</td><td>273,278</td><td>551,740</td></tr>
+<tr><td>Roof overlap</td><td>90.18%</td><td>96.03%</td></tr>
+<tr><td>Lower seat overlap</td><td>85.83%</td><td>96.51%</td></tr>
+<tr class="total"><td>Full outline</td><td>92.18%</td><td>95.47%</td></tr>
+</tbody></table>
+<p>The outer silhouette gained <strong>3.29 percentage points</strong>. The approved clay scored 95.59%. Carving changed that outline slightly. The finished base still projects about 14 pixels below the reference.</p>
+<details><summary>How the outline was measured</summary><p>Divide the common mask area by the union. Ignore floor shadows and fill the window openings. The 1,024 × 1,536 reference fit used a 36 mm sensor width and 273.65625 mm lens. The 13 anchor points had a root mean square error of about 5.13 pixels. Display renders use 249.5745 mm for margin.</p><p>This single view says nothing about the hidden sides or the accuracy of the materials. No independent photograph was available.</p></details></div>
+<div><h3>What still needs review?</h3>
+<p>Both editions have 31 closed meshes. On v02, the maximum gap across 23 stone contact planes was 0.0001 mm. Wall samples measured about 24 mm. Each of the two closed walls passed 169 ray tests. Separate checks confirmed the front and right openings.</p>
+<p>The full run found no floating pieces or coplanar overlaps facing the same way. No checks were skipped on the rerun. The aggregate mesh state remains <strong>REVIEW</strong> for contact faces, flat polygon caps, nonplanar quads, shading flags and missing UVs.</p>
+<p>This is a high-detail studio model. A game mesh, UVs, texture baking, FBX validation and Unreal Engine import were outside this lantern study.</p>
+<a class="link" href="v01.html">Explore all 12 saves in v01 ↗</a></div></div>
+</section>
 </main>
-<footer><div class="wrap">
- <p>Made with <a href="https://github.com/jacky4869/amichong-blender-pro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">amichong Blender Pro v1.1.0</a>. One reference was generated with OpenAI image generation. All other images are Blender renders of the model. <a href="https://github.com/jacky4869/amichong-blender-pro/blob/v1.1.0/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">Credits</a> · <a href="https://github.com/jacky4869/amichong-blender-pro/blob/v1.1.0/LICENSE" target="_blank" rel="noopener noreferrer">Project licence</a></p>
- <a class="textLink" href="#top">Back to top <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></a>
-</div></footer>
-<dialog id="viewer" aria-labelledby="viewerTitle">
- <div class="viewerTop"><h3 id="viewerTitle">Detail</h3><button type="button" class="iconButton" id="close" aria-label="Close viewer" autofocus><svg aria-hidden="true"><use href="#exit"/></svg></button></div>
- <div id="viewerContent"></div>
-</dialog>
+<footer><div class="wrap"><span>amichong Blender Pro v1.3.0 &nbsp; / &nbsp; Blender 5.3.0</span><a href="https://github.com/jacky4869/amichong-blender-pro" rel="noopener noreferrer">GitHub repository ↗</a><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="viewer" aria-labelledby="viewTitle"><div class="bar"><h2 id="viewTitle"></h2><button class="round" aria-label="Close viewer" id="dismiss" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div><div id="large"></div></dialog>
+<script id="data" type="application/json">{"stages":[["00-approved",2772,"Blockout","Read the approved shape","Open the saved v02 blockout and keep its 17 stone parts intact. The studio image here uses a copy with temporary lights. The approval views show the original clay.","Face the square opening at −Y. The circular port belongs on your right at +X. The left and rear walls stay solid. Stop here on a new project until the artist approves this exact revision.","Show me the front, back, left, right, top and three-quarter views. Report your dimensions and assumptions. Wait for approval before detailing.",0],["01-profiles",177788,"Profiles","Turn the corners of the eaves","Copy each mesh independently. Round the base and collars, raise the circular port from 16 to 128 segments and sweep the four roof edges through a shared curved profile.","The first bevel narrowed the base to 617.931 mm. Compensate in the profile and measure the evaluated geometry. This save restores the approved 621.294 mm span.","On a copy of the approved version, refine the stone profiles. Show the eave in neutral clay and remeasure the base after the bevel.",1],["02-carving",259412,"Carving","Fit the grille inside the wall","Recess 12 bronze pieces in the square opening to form nine panes. Fit one 1.8 mm washi diffuser behind each opening. Keep the stone, metal and paper separate.","Count the assembly. The 17 stones, 12 grille pieces and two sheets make 31 meshes. The first carving sets 12 petals below, 14 under the tray and six around the bud.","Fit an inset three-by-three grille. Check the bar joints and both paper panels against the 24 mm walls. Keep the left and rear sealed.",3],["03-relief",551740,"Relief A","Find the ridge in a highlight","From save 02, add rings to the lotus seats and bud. Vary the radius around each ring to cut grooves and lift the petal ribs. Raise the four diagonal hips of the roof.","Trace a highlight toward the eave. It should narrow gradually. The roof reads well here, but the lower sides of the bud still turn sharply.","Show the hips and bud close up before shading. Trace abrupt changes in the highlight back to the profile.",2],["04-lotus",551740,"Relief B","Round the petal roots","Return to 02 for a second carving pass. Reshape the radial curve at the bud, smooth its roots locally and describe the inner arcs of the lower petals in the same stone mesh.","Compare the bud against 03. Both versions have 551,740 triangles. The softer turn comes from the shape of the rings. Check that the tip stays at 1,500 mm.","Rebuild this variation from the carving save. Keep the peak and contact planes fixed. Compare the petal roots at the same crop.",4],["05-granite",551740,"Granite","Give granite several scales","Use five layers of 3D noise to drive warm color variation, mineral grains, roughness and small bumps. Give bronze and washi their own shaders. Raise the studio and world light levels for the shaded stone.","Large flakes compete with the carved lines. Use this frame as the dry baseline. The light changed after clay, so use saves 05 and 06 to judge the grain.","Make an editable granite material. Separate broad color variation from flecks and relief. Save a dry pass before weathering.",5],["06-minerals",551740,"Minerals","Make the carving readable","Keep the lights fixed. Increase the mica Noise Texture Scale from 262 to 435 and the crystal scale from 742 to 925. Reduce dark flecks and lower Bump Distance from 3.25 to 2.05 mm.","Compare the lower seat at the same magnification. A petal edge should remain visible across several grains. These values belong to this model and its texture coordinates.","Hold the lighting and camera fixed. Reduce the apparent grain size and bump depth. Show the same petal crop before and after.",5],["07-moss",551740,"Moss A","Map the wet areas","Start from 06. Estimate moisture from roof normals, likely rain paths and contact zones. Darken step joints and the roots of the petals by height. Add a small amount of raised growth.","Bright patches spill over the hip. At a mask weight above 0.34, 12,376 roof vertices qualify. The roof also has one smoothing flag. The mask estimates exposure from the shape.","Build a moisture mask from slope and shelter. Check the ridge silhouette and record the mask threshold before tuning.",6],["08-weather",551740,"Moss B","Keep the hip clear","Start again from 06 so the two displacements cannot stack. Reduce the lift, break up the patches, exclude the ridge and darken the recesses.","At the same threshold, 9,108 vertices remain. The roof smoothing flag clears. The count describes sampled vertices. It does not measure the surface area covered by moss.","Create a second weathering variant from the same dry save. Keep the crest legible and compare the two masks at an identical threshold.",6],["09-glow",551740,"Glow","Light both openings","Place one point light near the center of the chamber. Start at 2.20 W with a 33 mm radius. Use a single-layer transmission approximation on the two washi panels.","Look through the front grille and the round port. The center of the paper has gone bright yellow. Check the closed sides for light leaks before rebalancing.","Light both panels from a single source. Show a close-up and a rear view. Measure the same patch of paper before changing power.",7],["10-balance",551740,"Balance","Bring back the amber","Reduce the point light to 1.06 W and widen its radius to 49 mm. Lower the key and move it to the right. Set the key, fill and rim to 95, 43 and 36 W. Set world strength to 0.398.","In the same 60 × 53 pixel patch, the share of green values at or above 250 fell from 93.3% to 0%. Several lights changed. This reading applies only to the sampled patch.","Rebalance the lamp and softboxes. Keep the crop fixed and record the changes in the paper and the shadow on the right wall.",7],["11-master",551740,"Master","Check below the lotus","Reopen the studio save. At Z = 184 mm, rebuild the bottom 9.5 mm of the lower lotus seat and adjust the smoothing. Rerun the checks with capacity for 600,000 triangles.","The count of edges folding back over 150° fell from 996 to zero. The first 300,000-triangle limit skipped two checks. The second run covered the full model. Keep the remaining REVIEW notes.","Inspect the underside at grazing angles. Recheck the contact plane, folded edges and skipped tests after reopening. Preserve the earlier save.",8],["12-dusk",551740,"Dusk","Relight the same stone","Save a separate dusk scene. Add a dark sweep, a cool rim, ground bounce and a backdrop light. Set the chamber lamp to 2.48 W and use AgX at +0.18 EV.","The studio and dusk files were reopened and their lantern geometry matched. The camera is fixed. The blue setting is a lighting study with no night photograph for reference.","Make a separate dusk study. Keep the subject and camera fixed, list the lighting changes and verify the geometry against the studio master.",null]],"pairs":[["Full model","v01-studio","11-master","v01","v02","Look at the wider base and the light on the right wall. Both finished models were rendered again from the same camera, each with its own materials and lights."],["Crown","v01-bud","bud","v01","v02","Eight narrow petals became six fuller lobes. Follow the outside curve from the collar to the tip."],["Eave","v01-edge","edge","v01","v02","The deeper edge carries a raised hip flanked by two shallow channels. Watch how the highlight reaches the corner."],["Window","v01-window","window","v01","v02","The grille frames a more even amber glow. One lamp now illuminates two fiber-textured washi panels."],["Seat","v01-seat","seat","v01","v02","The broader seat makes room for a second layer of petals. Look at the sliver of shadow above the octagonal step."],["Outline","v01-outline","outline","v01 · 92.18%","v02 · 95.47%","Gray marks overlap, red marks missing area and blue marks excess. The largest gain is at the lower seat. These masks use the fitted reference camera."],["Blockouts","v01-clay","v02-clay","v01 · Clay","v02 · Clay","Compare the two clay models before carving. The regular octagon in v02 restored symmetry. Outer overlap rose from 92.57% to 95.59%."],["Clay to stone","00-approved","11-master","v02 · Clay","v02 · Studio","Trace the same approved envelope through carving, stone and light. These two studio passes use different lamp strengths."],["Dusk","11-master","12-dusk","Studio","Dusk","Compare the 1.06 W studio lamp with the 2.48 W dusk lamp. The backdrop, surrounding lights and exposure also changed. The subject geometry is identical."]],"fixes":[["Clay exposure","proof","00-approved","First proof","Retake","The roof vanished into the white backdrop. Set the three lights to 41.6% of their initial power and lower the world strength from 0.25 to 0.118.","In the fixed roof sample, the share of pixels at or above 250 in all three channels fell from 100% to 0%. Check the roof edge before revising the mesh."],["Eave profile","eave-flat","eave-swept","00 · Faceted","01 · Swept","The blockout casts triangular bands under the upturned corner. Sweep connected rings through a rounded section while preserving the rise at all four corners.","Follow the underside into the tip. The band should turn continuously without a diagonal break."],["Roof hip","hip-low","hip-high","02 · Shallow","03 · Raised","The first hip fades into the slope. Lift its centerline and cut a shallow channel down each side.","Follow the stripe of light from the roof toward the corner. It should change width as the hip turns."],["Lotus ribs","seat-shallow","seat-cut","02 · First cut","04 · Carved","The lower petals merge in flat light. Deepen the radial grooves and shape the pointed tips and the central rib in the same mesh.","Move the divider across a valley between petals. A continuous shadow separates the two layers."],["Bud contour","bud-sharp","bud-round","03 · Abrupt","04 · Rounded","The lower side of the bud turns almost vertically. Redistribute thickness along a continuous curve, then smooth only the roots.","Check the outer arc against the white background. Both variants start from 02 and preserve the peak height."],["Grain size","grain-bold","grain-fine","05 · Coarse","06 · Fine","Dark grains interrupt the petal edges. Increase the two noise scales from 262 and 742 to 435 and 925. Reduce Bump Distance from 3.25 to 2.05 mm.","Compare the same carving under identical lights. A readable groove is a better guide to scale than an isolated material swatch."],["Moss coverage","moss-a","moss-b","07 · First mask","08 · Revised","The first growth crosses the stone hip. Reduce displacement and open gaps along the crest in a fresh branch from 06.","Roof vertices above weight 0.34 fell from 12,376 to 9,108. One roof smoothing flag cleared. Watch the ridge emerge on the right."],["Paper light","hot","amber","09 · 2.20 W","10 · 1.06 W","A bright yellow center hides the paper. Enlarge the lamp radius from 33 to 49 mm, reduce its power and reposition the key.","Compare the central pane and the right wall. In one fixed crop the share of pixels with a green value of at least 250 fell from 93.3% to 0%. This is a local color check."],["Hidden folds","folds","smooth","10 · 996 edges","11 · 0 edges","The full view hides a fold under the lower seat. Rebuild the bottom 9.5 mm above the 184 mm bearing plane and correct the shading.","The visible difference is subtle. Count edges folding back over 150° after reopening, then verify that the seat still meets the base."]],"panels":[["Blockout",[["clay-front","Front · −Y"],["clay-back","Back · +Y"],["clay-left","Left · −X"],["clay-right","Right · +X"],["clay-top","Top · +Z"],["clay-three_quarter","Three-quarter"]],"These six orthographic views were shown for approval. Each fits its own bounds. With the square window facing you, the round port is on your right."],["Master",[["final-front","Front · −Y"],["final-back","Back · +Y"],["final-left","Left · −X"],["final-right","Right · +X"],["final-top","Top · +Z"],["final-three_quarter","Three-quarter"]],"Use the same six directions to check the detailed assembly. The orthographic workbench views use a different framing from the clay views."],["Details",[["full","Studio master"],["rear","Solid left and back"],["neck","Upper lotus"],["roof","Roof surface"],["wire","Evaluated wireframe"],["reflect","Reflection test"]],"Inspect the back first. Then check the tray joint and roof. The reflection pass exaggerates changes in curvature that granite can hide."],["Lighting",[["key","Key · 95 W"],["fill","Fill · 43 W"],["rim","Rim · 36 W"],["point","Chamber · 1.06 W"],["world","World only"],["combined","Combined"]],"These five-sample isolation renders use transparent backgrounds. Compare the direction of each contribution. The combined diagnostic uses the same lower sample count."],["Shape trials",[["draft-0","v01 · 92.57%"],["draft-1","Seat · 95.18%"],["draft-2","Roof · 96.08%"],["draft-3","v02 · 95.59%"]],"The best numerical fit had unequal base spans. A regular octagon restored symmetry and the artist chose v02. Each overlay compares a clay outline with the same single reference."]]}</script>
+<script src="v02/guide.js"></script>
 </body>
 </html>
