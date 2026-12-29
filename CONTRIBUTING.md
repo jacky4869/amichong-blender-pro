@@ -6,23 +6,29 @@
 
 Use a **new working copy** in a directory where you can write to its parent. Start in the folder containing `SKILL.md`. Run each command as its own process and wait for exit code 0. If `blender` is outside PATH, replace it with the executable for the desired version. In PowerShell, use `& "path to blender.exe"` before the options. Standalone Python is optional for the first command.
 
-請在新的測試副本中操作。從含有 `SKILL.md` 的目錄開始，確保上一層可寫。分別執行下列指令，確認每次結束碼為 0。第一行可用獨立 Python 預先校驗，後兩行也會校驗來源。若找不到 `blender`，請改用已安裝的執行檔完整路徑。
+請在新的測試副本中操作。從含有 `SKILL.md` 的目錄開始，確保上一層可寫。分別執行下列指令，確認每次結束碼為 0。第一行可用獨立 Python 預先校驗，建模與靜態測試也會校驗來源。若找不到 `blender`，請改用已安裝的執行檔完整路徑。
 
 ```sh
 python -IB scripts/integration.py
 blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 7 --python scripts/regression.py -- ../amichong-qa/flow-01
 blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 7 --python scripts/production_regression.py -- ../amichong-qa/checks-01
+blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 7 --python scripts/visual_regression.py -- ../amichong-qa/visual-01
+blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 7 --python scripts/motion_regression.py -- ../amichong-qa/motion-01
+blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 7 --python scripts/motion_regression.py -- readback ../amichong-qa/motion-01
 ```
 
-**Use fresh output names for every run.** The scripts create their own output directories and refuse existing ones. Keep assertions enabled. These suites construct fixtures, bake maps, save files and reset the test scene. Never paste them into a live scene, attach a project file or reuse a simulated approval.
+**Use a fresh output directory for each suite.** The final readback command must use the motion folder created by the preceding command. Launch it in a separate factory session after the first pass exits successfully. Keep the generated FBX and its proof file together. Keep assertions enabled. These suites construct fixtures, bake maps, save files and reset the test scene. Never paste them into a live scene, attach a project file or reuse a simulated approval.
 
-**每次都要指定尚不存在的新目錄。** 腳本會自己建立輸出資料夾。保留 Python 斷言。測試會生成物件、烘焙、存檔及重設測試場景，禁止在工作場景中執行或附加專案檔。測試中的模擬同意不得套用到實際製作。
+**每組測試請使用新目錄。** 動畫第一段成功退出後，另開全新的背景程序，以同一資料夾執行最後一行 readback。保留 FBX 及其驗證檔。保留 Python 斷言。測試會生成物件、烘焙、存檔及重設測試場景，禁止在工作場景中執行或附加專案檔。測試中的模擬同意不得套用到實際製作。
 
 | Evidence · 證據 | Pass condition · 通過條件 |
 |---|---|
 | `integration.py` | 269 files, 44 guides, 45 EL tools, 18 Scenario modules |
 | `flow-01/results.json` | `smoke` = `OK`, no `import_errors`, 6 views, 7 rejected invalid actions, `protected_originals` true, `qa.state` and `reimport.round_trip.state` both `CHECKED` |
 | `checks-01/production.json` | `status` = `OK`, 10 entries in `passed`, empty `failed` |
+| `visual-01/report.json` | `status` = `OK`, 15 entries in `passed`, with fitted camera and turntable evidence |
+| `motion-01/pre.json` | 14 checks on a synthetic rig before readback |
+| `motion-01/report.json` | `status` = `OK`, 15 entries after independent FBX readback and fault cases |
 | `flow-01/views/` and `flow-01/review/` | Visually review orientation and wireframe. Inspect regenerated images instead of requiring identical PNG hashes across drivers. 核對方向及布線，不要求不同顯示驅動產生相同位元組。 |
 
 ## Submitting a change · 提交變更

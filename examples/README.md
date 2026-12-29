@@ -1,6 +1,6 @@
 # Examples
 
-[Japanese stone lantern · Full walkthrough in English](stone-lantern.md) covers twelve consecutive checkpoints on the same model. For two short, independent regression fixtures, see the window frames below.
+[Japanese stone lantern v02](stone-lantern.md) documents 13 saves and nine corrections. [Drag between the two editions](https://jacky4869.github.io/amichong-blender-pro/) or [read the original 12-stage guide](stone-lantern-v01.md). For two short, independent regression fixtures, see the window frames below.
 
 ## Window frame walkthrough · 窗框範例
 

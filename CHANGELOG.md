@@ -1,5 +1,23 @@
 # Changelog · 版本紀錄
 
+## v1.3.0
+
+Compare reference silhouettes, refine procedural materials and inspect character motion in Blender. The second stone lantern study documents 13 saves and nine repairs. The original walkthrough remains available.
+
+新增參考圖輪廓比對、程序材質、角色動作檢查與動畫 FBX 回讀。日式石燈籠 v02 記錄 13 個存檔階段和 9 組修正，保留 v01 完整教學。
+
+### Visual workflow · v1.2.0
+
+The 15 visual and material checks first developed for v1.2.0 ship here together. They cover camera alignment, silhouettes, inferred regions, assembly, revision tracking, reusable surfaces, packed textures, clearance sampling, lighting and turntables.
+
+本次合併收錄 v1.2.0 開發的 15 項功能，涵蓋輪廓對位、推測區、組裝、修正歷程、材質與貼圖、動態間隙抽樣、分燈及轉台。
+
+### Character motion · v1.3.0
+
+Plan an action, block the key poses and wait for the artist’s decision. The 15 motion checks include gait, support, joint limits, foot drift, loop seams, prop contact, root travel and FBX readback in a second Blender process.
+
+新增 15 項動作功能，先確認關鍵姿勢和節奏，再檢查步態、支撐、關節範圍、滑腳、循環、持物、根骨移動及獨立程序的 FBX 回讀。
+
 ## v1.1.0
 
 Choose a language per deliverable. Create six-view sheets and before-and-after reports. Follow a Japanese stone lantern from one reference through twelve Blender saves, including carving, procedural granite, lighting and mesh repairs.

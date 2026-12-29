@@ -41,4 +41,8 @@ Save `report["md"]` or `report["html"]` in a fresh project output location using
 
 Built-in label sets cover `zh-Hant` (including `zh-TW`), `zh-Hans`, `en`, `ja`, `ko`, `fr`, `de` and `es`. Choose an explicit script when needed. For any other language, supply a complete `labels` dictionary in that language for the keys in `review["KEYS"]`. Set `rtl=True` for right-to-left HTML. If the helper cannot express the layout, compose the document in the selected language directly. Keep missing translations visible during review and correct them before delivery.
 
-[Japanese stone lantern walkthrough](../examples/stone-lantern.md) shows twelve saved Blender stages, six views for approval and comparisons of relief, light and mesh corrections. The example stays in English. Choose the language for each new report independently. For a neutral comparison between versions, start with `glossary(locale)` and customize the two labels, for example 変更前 and 変更後 in Japanese.
+[Japanese stone lantern walkthrough](../examples/stone-lantern.md) follows v02 through six approval views, 13 saved stages and nine repairs. [Compare both editions](https://jacky4869.github.io/amichong-blender-pro/) or revisit [v01](../examples/stone-lantern-v01.md). The example stays in English. Choose the language for each new report independently. For a neutral comparison between versions, start with `glossary(locale)` and customize the two labels, for example 変更前 and 変更後 in Japanese.
+
+## Motion reports
+
+Use the chosen language for pose labels, contact notes, captions, timing questions and before-and-after comparisons. Preserve actual bone names, frame numbers, units, axis conventions and status codes. Report foot drift, joint spikes, loop seams, root travel and FBX readback separately. Identify unmeasured ranges and ask for approval of this particular blocking pass before refinement.

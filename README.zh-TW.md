@@ -1,20 +1,22 @@
 # amichong Blender Pro
 
-**v1.1.0** · [English](README.md) · [窗框範例](examples/README.md) · [重跑測試](CONTRIBUTING.md) · [授權與出處](THIRD_PARTY_NOTICES.md)
+**v1.3.0** · [English](README.md) · [窗框範例](examples/README.md) · [重跑測試](CONTRIBUTING.md) · [授權與出處](THIRD_PARTY_NOTICES.md)
 
-這套 Codex 技能協助你在 Blender 製作及檢查 UE5 靜態模型。新模型先用六視圖確認輪廓、尺寸和左右方向，等你同意該版素模後才細化。已有成品可以直接指定檢查或交付範圍。
+用 Codex 在 Blender 製作 UE5 資產，檢查模型與角色動作。新模型先看六視圖，新動作先看關鍵姿勢和節奏，由你決定何時細化。已有資產可以直接指定檢查或匯出範圍。
 
-## 用 Blender 製作日式石燈籠
+## 日式石燈籠 · 同一張參考圖的兩次實作
 
-**[開啟日式石燈籠互動教學（英文）](https://jacky4869.github.io/amichong-blender-pro/)** · [閱讀圖文教學（英文）](examples/stone-lantern.md)
+**[開啟英文互動教學](https://jacky4869.github.io/amichong-blender-pro/)** · [閱讀英文圖文教學](examples/stone-lantern.md) · [回看 v01](https://jacky4869.github.io/amichong-blender-pro/v01.html)
 
-| 參考圖 | 已確認的素模 | 蓮瓣浮雕 | 棚拍燈光 |
+| 生成參考圖 | v02 核准素模 | v01 白棚成品 | v02 白棚成品 |
 |:---:|:---:|:---:|:---:|
-| ![AI 生成的日式石燈籠參考圖](examples/stone-lantern/reference.png) | ![正面有方窗、右側有圓窗的灰色素模](examples/stone-lantern/03-blockout.png) | ![雕出蓮瓣並裝上窗格的石燈籠](examples/stone-lantern/06-relief.png) | ![花崗岩與青苔表面，窗紙透出暖光](examples/stone-lantern/12-master.png) |
+| ![白底石燈籠參考圖](examples/stone-lantern/reference.png) | ![正面方窗、右側圓窗的素模](examples/stone-lantern/v02/00-approved.png) | ![同機位重拍的舊版石燈籠](examples/stone-lantern/v02/v01-studio.png) | ![修正基座、蓮座及和紙透光的新成品](examples/stone-lantern/v02/11-master.png) |
 
-從一張白底參考圖到 Blender 最終渲染，依序查看 12 個製作階段。你可以先看素模六視圖，再從 8 組對照圖中任選一組，拖曳滑桿比較差異。試試[燈光修正前後對比](https://jacky4869.github.io/amichong-blender-pro/#compare-light)，看看光線調柔後，窗紙的纖維如何重新顯現。
+輪廓分數最高的素模，底座兩軸卻不等長。創作者最後選了正八角底座。從[素模試作](https://jacky4869.github.io/amichong-blender-pro/#inspect-05)開始，沿著核准素模到藍調夜景的 **13 個存檔階段與 9 組修正**，拖曳比較[和紙透光](https://jacky4869.github.io/amichong-blender-pro/#repair-08)或[白棚與夜景](https://jacky4869.github.io/amichong-blender-pro/#edition-09)。
 
-圖文教學附有提示詞和量測數據。建模專案檔另行保存，未收錄在技能套件中。
+兩版成品對同一參考圖的輪廓重疊率從 **v01 的 92.18%** 提高到 **v02 的 95.47%**。比較時使用同一機位，各自保留原本的布光。分數只反映單一視角的外框。這件燈籠是棚拍研究，仍有網格待複核項目。UE5 匯出流程另用測試物件驗證。
+
+下載包保留兩版圖文教學和離線圖片，另可查看 [v01 原始教學](examples/stone-lantern-v01.md)及[早期燈光比較](https://jacky4869.github.io/amichong-blender-pro/#compare-light)。套件未收錄 Blender 工程檔。
 
 [圖說和報告](references/multilingual-output.md)沿用你的語言，也可以為不同交付物分別指定。
 
@@ -47,10 +49,20 @@ amichong Blender Pro 將這些需求整合進 Codex 的建模流程，讓創作�
 
 我們希望減少重複的技術工作，讓創作者保有美術決策權。
 
+## v1.3.0 收錄哪些功能？
+
+這次合併收錄 v1.2.0 開發的視覺工具與 v1.3.0 的角色動作流程。數據能協助定位問題，外形和動作仍由創作者判斷。
+
+| 項目 | 可執行的工作 |
+|---|---|
+| [建模與材質](references/visual-production.md) · 15 項 | 對位相機、比較輪廓、標示不可見區域及追蹤修正。檢查裝配和運動間隙，製作可重用的 PBR 材質，回讀 ORM 與法線方向，分燈比較或輸出轉台影片。 |
+| [角色動作](references/character-motion.md) · 15 項 | 設定步態與關節範圍，用 IK 固定支撐腳、FK 回收腿部。檢查滑腳、突跳、循環、重心、握點、穿插和根骨移動，另開 Blender 程序回讀動畫 FBX。 |
+| [靜態模型](references/production.md) · 10 項 | 保護 UV0，檢查修改器結果、材質與烘焙輸出，比對靜態 FBX 匯出及回讀結果。 |
+
 ## 安裝與使用
 
 1. 建議使用實測版本 **Blender 5.3.0**。搭配支援技能的代理工具，透過獨立背景 Blender 或已設定且信任的 Blender MCP 操作。背景測試不需要 MCP、API 金鑰或額外安裝外掛。
-2. 將 `amichong-blender-pro-v1.1.0.zip` 解壓到新的短路徑，也可以使用 Git 取得的副本。確認 [SKILL.md](SKILL.md)、`agents/`、`assets/`、`references/` 和 `scripts/` 在同一層。如果下載的是 GitHub 自動產生的原始碼壓縮檔，可將外層目錄改名為 `amichong-blender-pro`。
+2. 將 `amichong-blender-pro-v1.3.0.zip` 解壓到新的短路徑，也可以使用 Git 取得的副本。確認 [SKILL.md](SKILL.md)、`agents/`、`assets/`、`references/` 和 `scripts/` 在同一層。如果下載的是 GitHub 自動產生的原始碼壓縮檔，可將外層目錄改名為 `amichong-blender-pro`。
 3. 在該資料夾開啟終端機。電腦有獨立 Python 時，先執行下方離線校驗。也能直接用 Blender 內建 Python 跑[背景測試](CONTRIBUTING.md)。
 4. 初次試用可直接請代理讀取根目錄的 `SKILL.md`。要讓 Codex 在專案內找到它，可將整個資料夾放到專案的 `.agents/skills/amichong-blender-pro/`。保留其他安裝版本，避免覆蓋。若工具同時列出內附的子技能，請明確指定 **$amichong-blender-pro** 作為整合入口。
 5. 用已存檔的副本開始。將預覽、確認紀錄和交付檔保存在專案裡。獨立背景程序看不到即時場景中未儲存的變更。
@@ -66,6 +78,10 @@ python -IB scripts/integration.py
 > 用 $amichong-blender-pro 依參考圖做窗框素模。先給我正、背、左、右、頂和斜視圖，標出尺寸及正面方向，等我確認後再繼續。
 
 > 用 $amichong-blender-pro 只檢查已存副本中的 SM_Wall，回報 UV 重疊、鏡像法線、材質槽和算入修改器後的三角面數。不要修改模型。
+
+> 用 $amichong-blender-pro 在既有骨架的副本做一輪走路的關鍵姿勢。從三個角度展示腳掌接觸與根骨位移，等我確認姿勢和節奏後再細化。
+
+> 在相同燈光下比較乾燥和風化石材。顯示同一個局部視角，列出改過的參數並保留兩份存檔。
 
 | 工作階段 | 適用範圍 |
 |---|---|
@@ -89,6 +105,7 @@ python -IB scripts/integration.py
 
 ## 相容性及隱私
 
+- 動作測試使用合成骨架和單一 Action Slot。實際角色的權重、節奏及重定向需分別複核。間隙抽樣可能漏掉幀與幀之間的碰撞。Blender 的 FBX 回讀不能證明 Unreal Engine 播放正確。
 - 已在 Windows x64、Blender 5.3.0 及 Python 3.13 的環境驗證。測試使用獨立場景。其他作業系統、Blender 版本、即時 MCP 和 Unreal Editor 匯入尚未實測。部分預覽需要可用的圖形環境。
 - `check_export` 會重設整個場景，只能在可丟棄的獨立背景 Blender 使用。FBX 需要內嵌最新貼圖時，請對符合條件的靜態網格副本使用 `export_with_images`，另行比對回讀像素。幾何正常仍可能讀到舊圖。
 - 隨附測試使用合成物件，無須下載檔案或呼叫雲端。上游文件另有外部服務或啟動器等選用說明，啟用前請先檢查。連接的代理工具及 MCP 伺服器另有各自的資料處理方式。

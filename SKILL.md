@@ -1,9 +1,9 @@
 ---
 name: amichong-blender-pro
-description: Model and check Blender static meshes for UE5. Use for reference-based props, modular architecture, six-view blockout review, UVs, baking, LOD and FBX checks. 使用 Blender MCP 或 Blender Python 製作、細化及驗收靜態模型。適用於參考圖還原、素模確認、硬表面道具、建築模組、UV、烘焙及匯出檢查。純概念問答不操作場景。
+description: Build and review Blender assets and character motion for Unreal Engine 5. Use for reference matching, six-view blockouts, modeling, UVs, PBR, baking, mesh checks, lighting, turntables, rigged animation, IK/FK, gait, foot sliding, loops, root motion and static or animated FBX verification. 適用於 Blender 建模、六視圖確認、材質、角色關鍵姿勢、動作檢查和 UE5 交付。純問答不操作場景。
 license: GPL-3.0-or-later. See LICENSE and THIRD_PARTY_NOTICES.md for bundled material.
 metadata:
-  version: "1.1.0"
+  version: "1.3.0"
 ---
 
 # amichong Blender Pro
@@ -12,9 +12,16 @@ metadata:
 
 Follow the user's language and writing system in the conversation and all user-facing outputs. Honor explicit language choices separately for each deliverable. For mixed-language input, follow the actual request and conversation context. Preserve Simplified or Traditional Chinese as used.
 
-對話、標題、確認問題、六視圖和修正前後圖片標註、QA 表、修正建議、交付摘要及 Markdown、HTML、PDF 內文都適用。保留 Blender 和 Unreal 英文介面名、原始識別碼、數值、單位與機器狀態。下文中文為示例，請按選定語言表達。輸出前讀[多語系輸出規範](references/multilingual-output.md)。參考[日式石燈籠英文實作](examples/stone-lantern.md)可查看從素模、雕刻、材質、照明到修正複查的過程。範例使用英文，不改變本次交付語言，也不能替代使用者確認。
+對話、標題、確認問題、六視圖和修正前後圖片標註、QA 表、修正建議、交付摘要及 Markdown、HTML、PDF 內文都適用。保留 Blender 和 Unreal 英文介面名、原始識別碼、數值、單位與機器狀態。下文中文為示例，請按選定語言表達。輸出前讀[多語系輸出規範](references/multilingual-output.md)。參考[日式石燈籠英文實作](examples/stone-lantern.md)或[英文互動教學](https://jacky4869.github.io/amichong-blender-pro/)，可查看 v02 的 13 個存檔階段、9 組修正，以及與 [v01](examples/stone-lantern-v01.md) 的對照。範例使用英文，不改變本次交付語言，也不能替代使用者確認。
 
 優先遵守本次指定範圍。只要是新建模型、重做外型或改變主要方向，就先做簡單素模，交給使用者親自確認。單純檢查、UV、烘焙、已有成品的小修或按指定設定匯出，限縮在該工作，不重做素模。
+
+## Choose the workflow · 選擇流程
+
+- For a new model, stop at the six-view review. After approval, use [visual and material checks](references/visual-production.md) for reference alignment, assembly, material maps, clearance, individual lights and turntables. Record assumptions for unseen areas. Use the same framing for comparisons and report missing evidence.
+- For a new action on an existing rig, read the [character motion guide](references/character-motion.md). Check the rig, Action, Slot, axes, timing and contacts. Show the blocked poses and a multi-angle preview. Wait for the artist to confirm that revision’s poses and timing before refining a copy. A model review cannot approve motion. Keep inspection, small fixes and export of existing work within the requested scope.
+- 比對參考圖時先列特徵與安裝關係。固定相機、遮罩與取樣條件，標示推測區。獲准後，同一問題最多自主修正三輪。若外形或朝向有重大變動，回到素模確認。另列材料、燈光及間隙的實測範圍。
+- 新動作先研究生物力學，定義步態、速度、根骨與接觸點。確認關鍵姿勢及節奏後，再於副本細修 IK、FK、重心及動作延遲。對照自動檢查與人工回放，分列 Blender、FBX 回讀及 UE5 實測狀態。既有角色僅做動作時無需重做素模。
 
 ## 統一入口
 
@@ -24,6 +31,7 @@ Follow the user's language and writing system in the conversation and all user-f
 - 獲准後使用 detail 工作階段，依零件選擇一種建模方法、另一套交叉檢查。每步執行 SuperSkill 的 build 驗證，最後執行 final 驗證。回報有實際執行的功能和仍待檢查的項目。僅檢查時用 inspect。
 - 若需修正連續窗框的 UV，參考 [窗框工具](scripts/trim_uv.py) 的適用範圍。硬表面成品用 report 的 hard_surface=True 和實際 texture 解析度納入法線與 UV 專項檢查，對警告逐項複驗。
 - EL4CTEO 固定在 v2.1.3，Scenario 固定在 skills-v0.65.0。處理 UV、Modifier、烘焙、模型驗收、LOD 或 FBX 時，依 [靜態資產檢查與交付](references/production.md) 使用 integration.py 的工作階段。只為既有成品補 Lightmap、烘焙或匯出時，以 delivery 限定明確指定的副本，不繞過新模型的確認步驟。
+- [視覺測試](scripts/visual_regression.py) 和[動作測試](scripts/motion_regression.py) 使用獨立背景場景。依[測試指南](CONTRIBUTING.md)另開程序回讀動畫。
 - [原流程測試](scripts/regression.py) 和 [十項專項測試](scripts/production_regression.py) 只供在獨立的背景 Blender 維護技能。嚴禁在使用者工作場景執行，也不得將測試回覆套用到實際資產。
 
 ## 先判定進度

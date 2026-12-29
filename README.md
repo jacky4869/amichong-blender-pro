@@ -1,20 +1,22 @@
 # amichong Blender Pro
 
-**v1.1.0** · [繁體中文](README.zh-TW.md) · [Examples](examples/README.md) · [Run the tests](CONTRIBUTING.md) · [Licenses](THIRD_PARTY_NOTICES.md)
+**v1.3.0** · [繁體中文](README.zh-TW.md) · [Examples](examples/README.md) · [Run the tests](CONTRIBUTING.md) · [Licenses](THIRD_PARTY_NOTICES.md)
 
-A Codex skill for building and checking static meshes in Blender for Unreal Engine 5. Review the silhouette, dimensions and handedness of a new model from six angles before spending time on detail. For an existing asset, ask for a specific check or export.
+Use Codex to build Blender assets for Unreal Engine 5 and review character animation. Start a model with six views or an action with a timed pose preview. You decide when the silhouette or the motion is ready for detail. For an existing asset, ask for a specific check or export.
 
-## Japanese stone lantern · A Blender walkthrough
+## Japanese stone lantern · Two builds from one reference
 
-**[Open the interactive stone lantern tutorial](https://jacky4869.github.io/amichong-blender-pro/)** · [Read the illustrated guide](examples/stone-lantern.md)
+**[Open the interactive guide](https://jacky4869.github.io/amichong-blender-pro/)** · [Read the illustrated walkthrough](examples/stone-lantern.md) · [Revisit v01](https://jacky4869.github.io/amichong-blender-pro/v01.html)
 
-| Reference | Approved blockout | Carved relief | Studio lighting |
+| Generated reference | Approved v02 blockout | v01 studio | v02 studio |
 |:---:|:---:|:---:|:---:|
-| ![AI-generated stone lantern](examples/stone-lantern/reference.png) | ![Gray model with square and round openings](examples/stone-lantern/03-blockout.png) | ![Carved lotus petals and fitted grille](examples/stone-lantern/06-relief.png) | ![Granite, moss and warm paper light](examples/stone-lantern/12-master.png) |
+| ![White-background reference](examples/stone-lantern/reference.png) | ![Clay with a square front opening and a circular side port](examples/stone-lantern/v02/00-approved.png) | ![First lantern rendered from the comparison camera](examples/stone-lantern/v02/v01-studio.png) | ![Revised base, lotus carving and warm paper light](examples/stone-lantern/v02/11-master.png) |
 
-Follow 12 stages from a single white-background reference image to the final Blender render. Inspect the six blockout views and drag the sliders in eight comparisons. Try the [lighting comparison](https://jacky4869.github.io/amichong-blender-pro/#compare-light) to see how softening the glow brings back the paper grain.
+The highest-scoring blockout had a stretched base. The artist chose a regular octagon instead. [See the shape trials](https://jacky4869.github.io/amichong-blender-pro/#inspect-05), then follow **13 saves and nine repairs** from the approved blockout to the dusk study. Drag across the [paper light](https://jacky4869.github.io/amichong-blender-pro/#repair-08) or compare the [studio and dusk scenes](https://jacky4869.github.io/amichong-blender-pro/#edition-09).
 
-The guide includes prompts and measurements. The project files stay outside the skill.
+The finished silhouettes overlap the same reference by **92.18% in v01** and **95.47% in v02**. The camera is matched, but the two editions retain their own lighting. This single view measures outline agreement only. The lantern is a studio study with open mesh review notes. The UE5 export tests use separate fixtures.
+
+The ZIP includes both illustrated walkthroughs and the images for offline reading. [Original v01 guide](examples/stone-lantern-v01.md) · [Original light comparison](https://jacky4869.github.io/amichong-blender-pro/#compare-light). Blender project files stay outside the package.
 
 [Report labels and captions](references/multilingual-output.md) follow your language. You can request a separate language for any deliverable.
 
@@ -54,10 +56,20 @@ game developers, technical artists, and small studios.
 The goal is to help creators retain artistic control
 while reducing repetitive technical work.
 
+## What ships in v1.3.0
+
+This release brings the visual tools developed for v1.2.0 and the new character workflow together. A higher score can help locate a problem. The artist makes the decision.
+
+| Area | What you can do |
+|---|---|
+| [Modeling and materials](references/visual-production.md) · 15 features | Fit the camera, compare silhouettes, mark unseen regions and track revisions. Check assembly and clearance, build reusable PBR materials, verify ORM channels and normal conventions, then compare lights or render a turntable. |
+| [Character motion](references/character-motion.md) · 15 features | Set gait parameters and joint ranges, plant feet with IK and recover with FK. Inspect sliding, sudden jumps, loop seams, balance, hand contact, interference and root travel. Reopen the exported take in a separate Blender process. |
+| [Static mesh checks](references/production.md) · 10 checks | Keep UV0 intact, verify evaluated geometry and materials, protect bake outputs and compare static FBX round trips. |
+
 ## Get started
 
 1. Use Blender **5.3.0** for the tested configuration. Choose a skill-aware agent and either background Blender or an existing, trusted Blender MCP connection. Background tests need no MCP server, API key, or additional add-on.
-2. Extract `amichong-blender-pro-v1.1.0.zip` to a new, short path. A repository checkout works too. The **same folder** must contain [SKILL.md](SKILL.md), `agents/`, `assets/`, `references/` and `scripts/`. Rename a GitHub source archive's outer folder to `amichong-blender-pro` if needed.
+2. Extract `amichong-blender-pro-v1.3.0.zip` to a new, short path. A repository checkout works too. The **same folder** must contain [SKILL.md](SKILL.md), `agents/`, `assets/`, `references/` and `scripts/`. Rename a GitHub source archive's outer folder to `amichong-blender-pro` if needed.
 3. Open a terminal in that folder. If standalone Python is available, run the offline integrity check below. Alternatively use Blender’s bundled Python through the [background tests](CONTRIBUTING.md).
 4. For a trial, point your agent directly at the root `SKILL.md`. For project discovery in Codex, place the entire folder at `.agents/skills/amichong-blender-pro/` under the project. Keep an existing installation separate. If a host lists nested skills too, select **$amichong-blender-pro** explicitly. Bundled guides are reference material.
 5. Work on a saved copy. Put previews, approval records and deliverables in your project. A background process sees only saved data.
@@ -73,6 +85,10 @@ Expected counts are **269 files, 44 guides, 45 EL tools and 18 Scenario modules*
 > Use $amichong-blender-pro to block out a window from my reference. Show front, back, left, right, top and three-quarter views. Give me the size and front axis, then wait for my feedback.
 
 > Use $amichong-blender-pro to inspect only SM_Wall on the saved copy. Report UV overlap, mirrored normals, material slots and evaluated triangles. Make no changes.
+
+> Use $amichong-blender-pro on a copy of my rig. Block one walk cycle. Show the contacts and root travel from three angles. Wait for me to approve the poses and timing before refining it.
+
+> Compare the dry and weathered stone under the same lights. Show the same crop, list the changed parameters and keep both saves.
 
 | Stage | Scope |
 |---|---|
@@ -96,6 +112,7 @@ The [ten checks](references/production.md) cover UV0 preservation, lightmap UVs,
 
 ## Scope and privacy
 
+- The motion tests use a synthetic rig and one Action slot. Verify your rig, weighting, timing and retargeting separately. Sampled clearance checks can miss contacts between frames. FBX readback in Blender does not verify Unreal Engine playback.
 - Tested locally with Windows x64, Blender 5.3.0 and Python 3.13. Tests use disposable scenes. Other OS and Blender versions, live MCP and Unreal Editor import are unverified. Some previews need a working graphics context.
 - Run `check_export` only in a disposable background Blender. It resets the scene. If an FBX must embed edited pixels, use `export_with_images` on eligible static mesh copies and inspect the reimported pixels separately. Matching geometry cannot prove texture freshness.
 - The included local tests use synthetic objects. No cloud service or download is required for them. Review external tools separately. Some upstream documentation describes optional remote services or launchers. A connected agent or MCP server has its own data handling.
