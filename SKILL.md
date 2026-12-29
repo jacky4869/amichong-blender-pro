@@ -3,7 +3,7 @@ name: amichong-blender-pro
 description: Build and review Blender assets and character motion for Unreal Engine 5. Use for reference matching, six-view blockouts, modeling, UVs, PBR, baking, mesh checks, lighting, turntables, rigged animation, IK/FK, gait, foot sliding, loops, root motion and static or animated FBX verification. 適用於 Blender 建模、六視圖確認、材質、角色關鍵姿勢、動作檢查和 UE5 交付。純問答不操作場景。
 license: GPL-3.0-or-later. See LICENSE and THIRD_PARTY_NOTICES.md for bundled material.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # amichong Blender Pro
@@ -15,6 +15,12 @@ Follow the user's language and writing system in the conversation and all user-f
 對話、標題、確認問題、六視圖和修正前後圖片標註、QA 表、修正建議、交付摘要及 Markdown、HTML、PDF 內文都適用。保留 Blender 和 Unreal 英文介面名、原始識別碼、數值、單位與機器狀態。下文中文為示例，請按選定語言表達。輸出前讀[多語系輸出規範](references/multilingual-output.md)。參考[日式石燈籠英文實作](examples/stone-lantern.md)或[英文互動教學](https://jacky4869.github.io/amichong-blender-pro/)，可查看 v02 的 13 個存檔階段、9 組修正，以及與 [v01](examples/stone-lantern-v01.md) 的對照。範例使用英文，不改變本次交付語言，也不能替代使用者確認。
 
 優先遵守本次指定範圍。只要是新建模型、重做外型或改變主要方向，就先做簡單素模，交給使用者親自確認。單純檢查、UV、烘焙、已有成品的小修或按指定設定匯出，限縮在該工作，不重做素模。
+
+## GPU rendering · 算圖資源管理
+
+Before rendering or baking, follow the [ten resource checks](references/render-resources.md). Use AUTO to detect a live, driver-compatible Cycles GPU and honor any explicit backend or device request. Verify the actual backend. Hold the shared queue for the full batch, including previews, lights, animation and bakes. Check external jobs first. Wait and recheck when memory is low. Probe heavy work on a small sample. Preserve partial output on a pause. CPU or hybrid fallback is prohibited. Only an explicit new user reply for that exact job permits a single CPU exception. Pass the user's language for every receipt. These rules also apply to bundled tools and tests.
+
+執行預覽、算圖、動畫或烘焙前，依 [十項資源檢查](references/render-resources.md) 自動選用實際可用的 GPU，尊重指定裝置。跨程序依序執行，顯存不足先等待再檢查。大量工作先試算，保留進度並依使用者語言回報。未獲該次明確同意不得切換 CPU 或混算。素模與動作確認門檻仍然適用。
 
 ## Choose the workflow · 選擇流程
 

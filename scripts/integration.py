@@ -214,8 +214,18 @@ class _Session:
             for n in result["objects"]:
                 self.modifier_results[n]=result["skipped"].get(n,[])
             return result
-        if tool=="bake_maps":
-            return self._local("production").bake_to_new_folder(fn,kw)
+        if tool in {"bake_maps","render_batch","review_shots","vse_edit"} or (tool=="groom" and kw.get("cards")):
+            resources=self._local("render_resources")
+            if kw.get("device","GPU")!="GPU":
+                raise resources.RenderBlocked("GPU_ONLY: no CPU fallback or mixed rendering")
+            if tool=="render_batch" and not kw.get("engine"):
+                kw["engine"]="CYCLES"
+            large = (tool=="bake_maps" and kw.get("res",2048)>=4096) or (
+                tool=="render_batch" and (kw.get("frames") is not None or bool(kw.get("cameras"))))
+            with resources.vendor(mod,large=large):
+                if tool=="bake_maps":
+                    return self._local("production").bake_to_new_folder(fn,kw)
+                return fn(**kw)
         if tool=="export_asset" and kw.get("preset")=="unreal":
             return self._local("production").export_fbx(mod,kw,self.protected)
         if tool=="check_export" and str(kw.get("file","")).lower().endswith(".fbx"):
@@ -319,6 +329,15 @@ class _Session:
         f=getattr(self._module(BX[tool]),fn)
         if not inspect.isfunction(f) or f.__module__!=tool:
             raise ValueError("Not a toolkit function")
+        resources=self._local("render_resources")
+        if fn in resources.BATCHES.get(tool,()):
+            if tool=="bx_light" and fn=="preset_cycles":
+                if not inspect.signature(f).bind(*args,**kw).arguments.get("gpu",True):
+                    raise resources.RenderBlocked("GPU_ONLY: no CPU preset")
+            bake=tool=="bx_uvbake" and fn in {"bake_high_to_low","bake_multires","bake_id"}
+            large=bake and inspect.signature(f).bind(*args,**kw).arguments.get("res",2048)>=4096
+            with resources.vendor(self._module(BX[tool]),large=large):
+                return f(*args,**kw)
         return f(*args,**kw)
 
     def report(self,checks,*,seams=(),tol_mm=.1,limit=None,uv=True,texture=None,hard_surface=False,

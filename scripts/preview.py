@@ -1,10 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Generate six flat grey orthographic previews in an isolated Blender background job."""
 from pathlib import Path
+import runpy
 from mathutils import Vector, Matrix
 import bpy
 
+_queue = runpy.run_path(str(Path(__file__).with_name("render_resources.py")))["sequence"]
 
+
+@_queue()
 def preview(names, output, front=(0,-1,0), size=768):
     """Output must be a new directory. Z is up. Use explicit static Mesh names."""
     if not bpy.app.background:

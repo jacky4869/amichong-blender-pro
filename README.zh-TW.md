@@ -1,6 +1,6 @@
 # amichong Blender Pro
 
-**v1.3.0** · [English](README.md) · [窗框範例](examples/README.md) · [重跑測試](CONTRIBUTING.md) · [授權與出處](THIRD_PARTY_NOTICES.md)
+**v1.4.0** · [English](README.md) · [窗框範例](examples/README.md) · [重跑測試](CONTRIBUTING.md) · [授權與出處](THIRD_PARTY_NOTICES.md)
 
 用 Codex 在 Blender 製作 UE5 資產，檢查模型與角色動作。新模型先看六視圖，新動作先看關鍵姿勢和節奏，由你決定何時細化。已有資產可以直接指定檢查或匯出範圍。
 
@@ -49,9 +49,15 @@ amichong Blender Pro 將這些需求整合進 Codex 的建模流程，讓創作�
 
 我們希望減少重複的技術工作，讓創作者保有美術決策權。
 
-## v1.3.0 收錄哪些功能？
+## v1.4.0 跨品牌 GPU 算圖
 
-這次合併收錄 v1.2.0 開發的視覺工具與 v1.3.0 的角色動作流程。數據能協助定位問題，外形和動作仍由創作者判斷。
+Cycles 自動偵測 OptiX、CUDA、HIP、oneAPI 和 Metal 的可用裝置，也能指定一張 GPU。預覽、烘焙、動畫共用排程，大量作業先以小圖試算。每次改用 CPU 算圖都必須取得你對該工作的明確同意。
+
+[算圖指南](references/render-resources.md) 說明選卡、顯存檢查、多語系報告和離線測試。顯存讀值因平台而異，無法核實指定預算時會暫停。Windows 上的 NVIDIA OptiX 和 CUDA 經過實機測試，HIP、oneAPI 和 Metal 以模擬裝置驗證。
+
+## v1.3.0 的建模與動畫功能
+
+v1.3.0 合併收錄先前開發的視覺工具與角色動作流程。數據能協助定位問題，外形和動作仍由創作者判斷。
 
 | 項目 | 可執行的工作 |
 |---|---|
@@ -62,7 +68,7 @@ amichong Blender Pro 將這些需求整合進 Codex 的建模流程，讓創作�
 ## 安裝與使用
 
 1. 建議使用實測版本 **Blender 5.3.0**。搭配支援技能的代理工具，透過獨立背景 Blender 或已設定且信任的 Blender MCP 操作。背景測試不需要 MCP、API 金鑰或額外安裝外掛。
-2. 將 `amichong-blender-pro-v1.3.0.zip` 解壓到新的短路徑，也可以使用 Git 取得的副本。確認 [SKILL.md](SKILL.md)、`agents/`、`assets/`、`references/` 和 `scripts/` 在同一層。如果下載的是 GitHub 自動產生的原始碼壓縮檔，可將外層目錄改名為 `amichong-blender-pro`。
+2. 將 `amichong-blender-pro-v1.4.0.zip` 解壓到新的短路徑，也可以使用 Git 取得的副本。確認 [SKILL.md](SKILL.md)、`agents/`、`assets/`、`references/` 和 `scripts/` 在同一層。如果下載的是 GitHub 自動產生的原始碼壓縮檔，可將外層目錄改名為 `amichong-blender-pro`。
 3. 在該資料夾開啟終端機。電腦有獨立 Python 時，先執行下方離線校驗。也能直接用 Blender 內建 Python 跑[背景測試](CONTRIBUTING.md)。
 4. 初次試用可直接請代理讀取根目錄的 `SKILL.md`。要讓 Codex 在專案內找到它，可將整個資料夾放到專案的 `.agents/skills/amichong-blender-pro/`。保留其他安裝版本，避免覆蓋。若工具同時列出內附的子技能，請明確指定 **$amichong-blender-pro** 作為整合入口。
 5. 用已存檔的副本開始。將預覽、確認紀錄和交付檔保存在專案裡。獨立背景程序看不到即時場景中未儲存的變更。

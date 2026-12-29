@@ -1,6 +1,6 @@
 # amichong Blender Pro
 
-**v1.3.0** · [繁體中文](README.zh-TW.md) · [Examples](examples/README.md) · [Run the tests](CONTRIBUTING.md) · [Licenses](THIRD_PARTY_NOTICES.md)
+**v1.4.0** · [繁體中文](README.zh-TW.md) · [Examples](examples/README.md) · [Run the tests](CONTRIBUTING.md) · [Licenses](THIRD_PARTY_NOTICES.md)
 
 Use Codex to build Blender assets for Unreal Engine 5 and review character animation. Start a model with six views or an action with a timed pose preview. You decide when the silhouette or the motion is ready for detail. For an existing asset, ask for a specific check or export.
 
@@ -56,9 +56,15 @@ game developers, technical artists, and small studios.
 The goal is to help creators retain artistic control
 while reducing repetitive technical work.
 
-## What ships in v1.3.0
+## GPU rendering in v1.4.0
 
-This release brings the visual tools developed for v1.2.0 and the new character workflow together. A higher score can help locate a problem. The artist makes the decision.
+Cycles detects compatible devices through OptiX, CUDA, HIP, oneAPI and Metal. Choose a specific GPU or keep automatic selection. Previews, bakes and animations share one queue. Heavy jobs start with a small test. CPU rendering requires your explicit approval for that job.
+
+See the [rendering guide](references/render-resources.md) for device selection, memory checks, localized reports and offline tests. Memory readings depend on the platform. A missing reading cannot satisfy a specified memory budget. Hardware tests cover NVIDIA OptiX and CUDA on Windows. Tests for HIP, oneAPI and Metal use simulated devices.
+
+## Modeling and animation tools from v1.3.0
+
+Version 1.3.0 combined the visual tools developed for v1.2.0 with the character workflow. A higher score can help locate a problem. The artist makes the decision.
 
 | Area | What you can do |
 |---|---|
@@ -69,7 +75,7 @@ This release brings the visual tools developed for v1.2.0 and the new character 
 ## Get started
 
 1. Use Blender **5.3.0** for the tested configuration. Choose a skill-aware agent and either background Blender or an existing, trusted Blender MCP connection. Background tests need no MCP server, API key, or additional add-on.
-2. Extract `amichong-blender-pro-v1.3.0.zip` to a new, short path. A repository checkout works too. The **same folder** must contain [SKILL.md](SKILL.md), `agents/`, `assets/`, `references/` and `scripts/`. Rename a GitHub source archive's outer folder to `amichong-blender-pro` if needed.
+2. Extract `amichong-blender-pro-v1.4.0.zip` to a new, short path. A repository checkout works too. The **same folder** must contain [SKILL.md](SKILL.md), `agents/`, `assets/`, `references/` and `scripts/`. Rename a GitHub source archive's outer folder to `amichong-blender-pro` if needed.
 3. Open a terminal in that folder. If standalone Python is available, run the offline integrity check below. Alternatively use Blender’s bundled Python through the [background tests](CONTRIBUTING.md).
 4. For a trial, point your agent directly at the root `SKILL.md`. For project discovery in Codex, place the entire folder at `.agents/skills/amichong-blender-pro/` under the project. Keep an existing installation separate. If a host lists nested skills too, select **$amichong-blender-pro** explicitly. Bundled guides are reference material.
 5. Work on a saved copy. Put previews, approval records and deliverables in your project. A background process sees only saved data.

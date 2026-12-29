@@ -108,7 +108,8 @@ with api.session("detail",ticket,mock) as s:
     save("uv_scenario",s.bx("bx_uvbake","uv_qa",ob,tex_res=1024,analysis_res=1024))
     save("uv_flags",s.bx("bx_uvbake","uv_verdict",results["uv_scenario"]))
     save("final_shading",s.bx("bx_hardsurface","verdict",s.bx("bx_hardsurface","shading_audit",ob)))
-    save("bake",s.el("bake_maps",low=ob.name,maps=["basecolor","roughness"],res=256,samples=1,margin_px=2,device="CPU",out=str(out/"maps")))
+    save("bake",s.el("bake_maps",low=ob.name,maps=["basecolor","roughness"],res=256,samples=1,margin_px=2,device="GPU",out=str(out/"maps")))
+    assert results["bake"]["device"] in {"OPTIX","CUDA","HIP","METAL","ONEAPI"}
     save("view",s.bx("bx_review","review",obj,str(out/"review"),views=("front","threequarter"),modes=("matcap","wire"),res=400))
     checks={ob.name:dict(size_mm=[1200,80,900],slots=["M_Test"])}
     q=s.report(checks,limit=5000,texture=1024,hard_surface=True)

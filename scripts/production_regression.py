@@ -58,7 +58,7 @@ def cube(label,center=(0,0,0.5),size=1,mat=None):
     return ob
 
 
-# Local-only synthetic credential for the isolated regression fixture. Never saved or returned.
+# This regression fixture uses a synthetic credential. Never save or return it.
 fixture = {"objects":["TEST_PROTECTED"],"version":"TEST_ONLY"}
 ticket = {"blockout":fixture,"token":api._digest(fixture),"state":"WAIT_FOR_USER"}
 reply = {"decision":"approved","token":ticket["token"],"quote":"TEST ONLY"}
@@ -230,8 +230,9 @@ def test_bake():
     ob = cube("SM_Bake",mat=mat)
     with api.session("delivery",targets=[ob.name]) as s:
         fn = lambda:s.el("bake_maps",low=ob.name,maps=["roughness"],out=str(out/"bakes"),
-                         res=32,samples=1,margin_px=2,device="CPU")
+                         res=32,samples=1,margin_px=2,device="GPU")
         a = fn()
+        assert a["device"] in {"OPTIX","CUDA","HIP","METAL","ONEAPI"}
         p = Path(a["maps"]["roughness"])
         digest = lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
         old = digest(p)
@@ -240,7 +241,8 @@ def test_bake():
         q = Path(b["maps"]["roughness"])
         assert q.is_file() and b["versioned"] and q!=p and p.name==q.name and digest(p)==old
         assert digest(q)!=old
-        return dict(first=p.name,second=q.relative_to(out).as_posix(),first_unchanged=True)
+        assert b["device"] == a["device"]
+        return dict(first=p.name,second=q.relative_to(out).as_posix(),first_unchanged=True,device=a["device"])
 
 
 @case("10_lod")

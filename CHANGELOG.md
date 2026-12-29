@@ -1,5 +1,11 @@
 # Changelog · 版本紀錄
 
+## v1.4.0
+
+Cycles now detects usable GPUs across five backends. Render jobs run one at a time, check memory and test heavy workloads at low resolution. CPU rendering requires explicit approval for each job.
+
+Cycles 自動偵測五種後端的可用 GPU，按順序執行算圖、檢查顯存，大量工作先以小圖試算。每次 CPU 算圖都需要使用者明確同意。
+
 ## v1.3.0
 
 Compare reference silhouettes, refine procedural materials and inspect character motion in Blender. The second stone lantern study documents 13 saves and nine repairs. The original walkthrough remains available.

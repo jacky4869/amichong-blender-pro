@@ -333,9 +333,9 @@ def previews(folder, meshes, cameras, lights, first, last, *, size=(640,640), sa
     if not bpy.app.background or last<=first or not cameras or type(slow)!=int or slow<1:
         raise ValueError("Require a range, at least one camera and integer hold multiplier")
     folder=Path(folder)
-    folder.mkdir(parents=True,exist_ok=False)
     clips=[]
-    with _restore() as sc:
+    with api["sequence"](large=True), _restore() as sc:
+        folder.mkdir(parents=True,exist_ok=False)
         fps=sc.render.fps/sc.render.fps_base
         if abs(fps-round(fps))>1e-5:
             raise ValueError("Use an exact-rate sequence workflow for fractional fps")

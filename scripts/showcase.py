@@ -3,6 +3,10 @@
 from pathlib import Path
 from contextlib import contextmanager
 import math
+import runpy
+
+_gpu = runpy.run_path(str(Path(__file__).with_name("render_resources.py")))
+sequence = _gpu["sequence"]
 
 
 def _guard():
@@ -40,7 +44,7 @@ def stage(meshes, camera, lights=(), *, size=(640,640), samples=8, world=None, e
         lamps=[add(o.name,o.data,o.evaluated_get(graph).matrix_world) for o in lights]
         s.world=world
         s.render.engine="CYCLES"
-        s.cycles.device="CPU"
+        s.cycles.device="GPU"
         s.cycles.samples=samples
         s.cycles.use_denoising=False
         s.cycles.use_animated_seed=False
@@ -66,13 +70,17 @@ def still(scene,path):
     p=Path(path).resolve()
     if p.exists() or p.suffix.lower()!='.png':
         raise ValueError("Use a fresh PNG")
-    p.parent.mkdir(parents=True,exist_ok=True)
-    scene.render.filepath=str(p)
-    if 'FINISHED' not in bpy.ops.render.render(scene=scene.name,write_still=True) or not p.is_file():
-        raise RuntimeError("Preview failed")
+    with _gpu["cycles"](scene, large=_gpu["needs_sample"](scene)):
+        if p.exists():
+            raise FileExistsError(p)
+        p.parent.mkdir(parents=True,exist_ok=True)
+        scene.render.filepath=str(p)
+        if 'FINISHED' not in bpy.ops.render.render(scene=scene.name,write_still=True) or not p.is_file():
+            raise RuntimeError("Preview failed")
     return p
 
 
+@sequence()
 def lighting(folder, meshes, camera, lights, *, world=None, **settings):
     """Same framing, exposure and materials. Emissive surfaces remain in the baseline."""
     d=Path(folder)
@@ -88,6 +96,7 @@ def lighting(folder, meshes, camera, lights, *, world=None, **settings):
         return result
 
 
+@sequence()
 def movie(frames, folder, *, fps=24):
     """Encode ordered PNGs or repeated stage stills. Verify frame count with Blender."""
     import bpy
@@ -139,6 +148,7 @@ def movie(frames, folder, *, fps=24):
         bpy.data.scenes.remove(s)
 
 
+@sequence(large=True)
 def orbit(folder, meshes, camera, lights, center, *, frames=96, fps=24, **settings):
     from mathutils import Matrix,Vector
     if frames<4:
