@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Follow a Japanese stone lantern through 12 Blender saves. Drag across the renders to compare the carving, materials, light and mesh repairs.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Japanese stone lantern — A Blender field guide · amichong</title>
+  <link rel="stylesheet" href="guide.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='7' fill='%23243e33'/%3E%3Cpath d='M24 6v5M7 17q8-1 17-7 9 6 17 7M10 19h28M17 20v9h14v-9M13 30h22M22 31v8M26 31v8M16 40h16' stroke='%23f6f4e9' stroke-width='2.8' fill='none'/%3E%3C/svg%3E">
+  <script src="guide.js" defer></script>
+</head>
+<body id="top">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol viewBox="0 0 24 24" id="arrow"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol viewBox="0 0 24 24" id="split"><path d="M12 3v18m-5-6-3-3 3-3m10 0 3 3-3 3"/></symbol>
+  <symbol viewBox="0 0 24 24" id="external"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol viewBox="0 0 24 24" id="zoom"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+  <symbol viewBox="0 0 24 24" id="wide"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol viewBox="0 0 24 24" id="exit"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol viewBox="0 0 28 20" id="chev"><path d="m9 4-6 6 6 6M19 4l6 6-6 6"/></symbol>
+  <symbol viewBox="0 0 48 48" id="crest"><path d="M24 4c3 3 3 5 0 7-3-2-3-4 0-7ZM4 17q8 2 17-6h6q9 8 17 6l-3 4H7ZM16 21v10h16V21m-16 5h16m-11-5v10m6-10v10M12 31h24l-3 3H15Zm10 3-1 7m5-7 1 7m-10 0h14l3 3H14Z"/></symbol>
+</svg>
+<a class="skip" href="#build">Skip to the build</a>
+<header>
+ <div class="wrap mast">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#crest"/></svg><span>amichong <em>Blender Pro</em></span></a>
+  <nav aria-label="Guide"><a href="#build">The build</a><a href="#compare">Compare</a><a href="#review">Mesh review</a></nav>
+  <a class="repo" href="index.html">v02 ↗</a>
+ </div>
+</header>
+<main>
+ <section class="intro wrap" aria-labelledby="headline">
+  <div class="introText">
+    <p class="kicker"><span></span> Blender field guide &nbsp; / &nbsp; 01</p>
+    <h1 id="headline">Japanese<br>stone lantern</h1>
+    <p class="deck">From a single reference to a working light. Follow the build in Blender, from the first stone steps to the warm glow behind the grille.</p>
+    <div class="actions">
+      <a class="primary" href="#build">Start the build <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
+      <a class="textLink" href="#compare"><svg aria-hidden="true"><use href="#split"/></svg> Compare repairs</a>
+    </div>
+    <div class="credits"><span>12 stages</span><span>6 review views</span><span>Blender 5.3.0</span></div>
+  </div>
+  <figure class="leadImage">
+    <div class="swipe hero" id="hero">
+      <img class="later" src="12-master.png" alt="Granite lantern with a mossy roof and warm paper light" fetchpriority="high" width="788" height="1182">
+      <img class="earlier" src="03-blockout.png" alt="The approved gray blockout with two open windows" fetchpriority="high" width="880" height="1320">
+      <div class="divider"><span><svg aria-hidden="true"><use href="#chev"/></svg></span></div>
+      <input type="range" aria-label="Blockout on the left and studio master on the right" min="0" max="100" value="48" aria-describedby="dragHelp">
+    </div>
+    <figcaption id="dragHelp"><span>Blockout</span><span class="drag"><svg aria-hidden="true"><use href="#split"/></svg> Drag to compare</span><span>Studio master</span></figcaption>
+  </figure>
+ </section>
+ <noscript><div class="wrap">This guide uses JavaScript for image comparisons. You can also <a href="https://github.com/jacky4869/amichong-blender-pro/blob/v1.1.0/examples/stone-lantern.md">read the illustrated tutorial on GitHub</a>.</div></noscript>
+ <section id="build" class="paper">
+  <div class="wrap area">
+    <div class="lineheading">
+      <div><p class="kicker"><span></span>01 &nbsp; / &nbsp; Process</p><h2>The build</h2></div>
+      <div class="links">
+        <button type="button" id="source" class="textLink">View reference <svg aria-hidden="true"><use href="#zoom"/></svg></button>
+        <button type="button" id="six" class="textLink">Six views <svg aria-hidden="true"><use href="#wide"/></svg></button>
+      </div>
+    </div>
+    <div class="track" aria-label="Choose a saved stage" role="group" id="track"></div>
+    <div class="stepGrid">
+      <button type="button" class="stepArt" id="stepArt" aria-label="Enlarge this stage">
+        <img id="stageImage" loading="lazy" src="01-base.png" alt="Octagonal base and tapered shaft" width="440" height="660">
+        <span class="enlarge"><svg aria-hidden="true"><use href="#zoom"/></svg></span>
+      </button>
+      <div class="guideBody">
+        <div class="pager">
+          <span class="counter" id="stageCount"></span>
+          <div><button id="prev" aria-label="Previous stage" type="button" class="iconButton"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg></button><button id="next" aria-label="Next stage" type="button" class="iconButton"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="stageTitle"></h3>
+          <p id="operation"></p>
+          <p id="check"></p>
+        </div>
+        <dl class="stats"><div><dt>Height</dt><dd id="height"></dd></div><div><dt>Triangles</dt><dd id="triangles"></dd></div></dl>
+        <div class="stepFooter"><a id="related" class="textLink" href="#compare">Compare the studio setup</a></div>
+      </div>
+    </div>
+    <details class="prompt"><summary>Try the prompt for this stage</summary><blockquote id="prompt"></blockquote></details>
+  </div>
+ </section>
+ <section id="compare" class="pine">
+  <div class="wrap area">
+    <p class="kicker"><span></span>02 &nbsp; / &nbsp; Comparisons</p>
+    <div class="lineheading"><h2>Before &amp; after</h2><p>Choose a pair, then drag the divider or use the arrow keys.</p></div>
+    <div class="pairList" id="pairList" role="group" aria-label="Choose a comparison"></div>
+    <div class="pairGrid">
+      <figure>
+        <div class="swipe board" id="board">
+          <img class="later" loading="lazy" src="lamp-after.png" alt="Balanced glow">
+          <img class="earlier" loading="lazy" src="lamp-before.png" alt="Bright paper centre">
+          <div class="divider"><span><svg aria-hidden="true"><use href="#chev"/></svg></span></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Show more of the before image" aria-describedby="pairLabels">
+        </div>
+        <figcaption id="pairLabels"><span id="labelBefore"></span><span id="labelAfter"></span></figcaption>
+      </figure>
+      <div class="explain">
+       <div aria-live="polite" aria-atomic="true">
+        <p class="counter" id="pairCount"></p>
+        <h3 id="pairHeading"></h3>
+        <p id="pairNote"></p>
+        <p id="pairWatch"></p>
+       </div>
+       <div class="pairActions"><button id="enlargePair" class="textLink" type="button"><svg aria-hidden="true"><use href="#wide"/></svg> Enlarge</button><button id="reset" class="textLink" type="button">Reset split</button></div>
+      </div>
+    </div>
+  </div>
+ </section>
+ <section id="review" class="wrap area">
+  <div class="lineheading">
+   <div><p class="kicker"><span></span>03 &nbsp; / &nbsp; Studio master</p><h2>Mesh review</h2></div>
+   <a class="textLink" href="https://github.com/jacky4869/amichong-blender-pro/blob/v1.1.0/examples/stone-lantern.md" target="_blank" rel="noopener noreferrer">Open the written guide <svg aria-hidden="true"><use href="#external"/></svg></a>
+  </div>
+  <div class="reviewGrid">
+   <div class="reviewText">
+    <p>Reopening the master confirmed the approved silhouette and orientation. The square window faces −Y, the circle faces +X and the lantern stands on Z = 0.</p>
+    <dl class="audit">
+     <div><dt>Width × depth × height</dt><dd>556 × 556 × 1,500 mm</dd></div>
+     <div><dt>Closed meshes</dt><dd>31</dd></div>
+     <div><dt>Vertices</dt><dd>136,697</dd></div>
+     <div><dt>Triangles</dt><dd>273,278</dd></div>
+     <div><dt>Contact planes</dt><dd>23 pairs</dd></div>
+     <div><dt>Largest measured axis gap</dt><dd>0.0001 mm</dd></div>
+    </dl>
+   </div>
+   <div>
+    <div class="inspection">
+     <button type="button" data-inspect="wire"><img loading="lazy" src="wire.png" alt="Evaluated wireframe" width="580" height="580"><span>Wireframe <svg aria-hidden="true"><use href="#zoom"/></svg></span></button>
+     <button type="button" data-inspect="reflection"><img loading="lazy" src="reflection.png" alt="Reflection check on the model" width="580" height="580"><span>Reflection <svg aria-hidden="true"><use href="#zoom"/></svg></span></button>
+    </div>
+    <p class="nota">EL4CTEO and Scenario reported no errors or skipped geometry checks in the final run. Review the flat caps, opposing contact faces and missing UV maps before adapting the model for a game. Baking, FBX export and Unreal Engine import were outside this exercise.</p>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <p>Made with <a href="https://github.com/jacky4869/amichong-blender-pro/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">amichong Blender Pro v1.1.0</a>. One reference was generated with OpenAI image generation. All other images are Blender renders of the model. <a href="https://github.com/jacky4869/amichong-blender-pro/blob/v1.1.0/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">Credits</a> · <a href="https://github.com/jacky4869/amichong-blender-pro/blob/v1.1.0/LICENSE" target="_blank" rel="noopener noreferrer">Project licence</a></p>
+ <a class="textLink" href="#top">Back to top <svg aria-hidden="true" class="up"><use href="#arrow"/></svg></a>
+</div></footer>
+<dialog id="viewer" aria-labelledby="viewerTitle">
+ <div class="viewerTop"><h3 id="viewerTitle">Detail</h3><button type="button" class="iconButton" id="close" aria-label="Close viewer" autofocus><svg aria-hidden="true"><use href="#exit"/></svg></button></div>
+ <div id="viewerContent"></div>
+</dialog>
+</body>
+</html>

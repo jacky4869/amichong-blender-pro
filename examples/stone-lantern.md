@@ -1,5 +1,7 @@
 # Japanese stone lantern · v02
 
+[Five finishes and one photo correction](stone-lantern-materials.md) · [Interactive material study](https://jacky4869.github.io/amichong-blender-pro/materials/) · [Browse offline after extraction](stone-lantern/materials/index.html)
+
 [Open the interactive tutorial](https://jacky4869.github.io/amichong-blender-pro/) · [Read the original v01 walkthrough](stone-lantern-v01.md) · [Explore v01 interactively](https://jacky4869.github.io/amichong-blender-pro/v01.html)
 
 The second build started with the same white-background reference as v01. Its most useful lesson came before the carving. The silhouette that scored highest had a stretched base. The artist chose the slightly lower-scoring shape with a regular octagon.

@@ -1,5 +1,7 @@
 # Examples
 
+[Five finishes and one photo correction](stone-lantern-materials.md) · [Interactive material study](https://jacky4869.github.io/amichong-blender-pro/materials/) · [Browse offline after extraction](stone-lantern/materials/index.html)
+
 [Japanese stone lantern v02](stone-lantern.md) documents 13 saves and nine corrections. [Drag between the two editions](https://jacky4869.github.io/amichong-blender-pro/) or [read the original 12-stage guide](stone-lantern-v01.md). For two short, independent regression fixtures, see the window frames below.
 
 ## Window frame walkthrough · 窗框範例

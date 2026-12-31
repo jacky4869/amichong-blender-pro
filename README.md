@@ -1,6 +1,6 @@
 # amichong Blender Pro
 
-**v1.4.0** · [繁體中文](README.zh-TW.md) · [Examples](examples/README.md) · [Run the tests](CONTRIBUTING.md) · [Licenses](THIRD_PARTY_NOTICES.md)
+**v1.7.0** · [繁體中文](README.zh-TW.md) · [Examples](examples/README.md) · [Run the tests](CONTRIBUTING.md) · [Licenses](THIRD_PARTY_NOTICES.md)
 
 Use Codex to build Blender assets for Unreal Engine 5 and review character animation. Start a model with six views or an action with a timed pose preview. You decide when the silhouette or the motion is ready for detail. For an existing asset, ask for a specific check or export.
 
@@ -19,6 +19,16 @@ The finished silhouettes overlap the same reference by **92.18% in v01** and **9
 The ZIP includes both illustrated walkthroughs and the images for offline reading. [Original v01 guide](examples/stone-lantern-v01.md) · [Original light comparison](https://jacky4869.github.io/amichong-blender-pro/#compare-light). Blender project files stay outside the package.
 
 [Report labels and captions](references/multilingual-output.md) follow your language. You can request a separate language for any deliverable.
+
+### One lantern, five stone finishes
+
+[Compare finishes](https://jacky4869.github.io/amichong-blender-pro/materials/) · [Inspect the photo correction](https://jacky4869.github.io/amichong-blender-pro/materials/#correction) · [See the measurements](examples/stone-lantern-materials.md)
+
+| Procedural | Scan | Photo to PBR | Local synthesis | Masked repair |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Original procedural stone](examples/stone-lantern/materials/A-studio.png) | ![Scanned granite](examples/stone-lantern/materials/B-studio.png) | ![Photographic granite](examples/stone-lantern/materials/C-studio.png) | ![Generated colour](examples/stone-lantern/materials/D-studio.png) | ![Repaired scan](examples/stone-lantern/materials/E-studio.png) |
+
+Switch between studio and raking light. Watch the collar and shaft. A change to base colour alone reduced broad luminance variation from 16.4% to 6.4%. Similar patch pairs fell from 20 to 14. Natural minerals can repeat too. Open the [interactive guide](examples/stone-lantern/index.html) in a browser after extraction for offline viewing.
 
 ## Window frame checks
 
@@ -56,6 +66,16 @@ game developers, technical artists, and small studios.
 The goal is to help creators retain artistic control
 while reducing repetitive technical work.
 
+## Offline tools in v1.7.0
+
+| Version | What to try |
+|---|---|
+| [v1.5 Motion](references/motion-lab.md) | 20 tools and 10 rules. Check skin binding, gait, contacts, joints and deformation. Review both takes on one timeline. |
+| [v1.6 Materials](references/material-lab.md) | 30 features, 15 automated checks and 10 rules. Make tileable PBR maps from a photo, index a local library and inspect seams, normals and residual lighting. |
+| [v1.7 OpenCV](references/vision-lab.md) | 30 image tools. Calibrate photos and cameras, compare silhouettes, locate similar patches and flag local changes and loop issues. |
+
+[Requirements and verification commands](references/offline-tools.md). These workflows need no additional account, API or paid service. Photo tools use separate Python, NumPy and Pillow. OpenCV needs an explicitly reviewed runtime and digest. Optional local SDXL synthesis requires a compatible CUDA environment and approved weights. Nothing downloads automatically. The core Blender workflow remains independent.
+
 ## GPU rendering in v1.4.0
 
 Cycles detects compatible devices through OptiX, CUDA, HIP, oneAPI and Metal. Choose a specific GPU or keep automatic selection. Previews, bakes and animations share one queue. Heavy jobs start with a small test. CPU rendering requires your explicit approval for that job.
@@ -75,7 +95,7 @@ Version 1.3.0 combined the visual tools developed for v1.2.0 with the character 
 ## Get started
 
 1. Use Blender **5.3.0** for the tested configuration. Choose a skill-aware agent and either background Blender or an existing, trusted Blender MCP connection. Background tests need no MCP server, API key, or additional add-on.
-2. Extract `amichong-blender-pro-v1.4.0.zip` to a new, short path. A repository checkout works too. The **same folder** must contain [SKILL.md](SKILL.md), `agents/`, `assets/`, `references/` and `scripts/`. Rename a GitHub source archive's outer folder to `amichong-blender-pro` if needed.
+2. Extract `amichong-blender-pro-v1.7.0.zip` to a new, short path. A repository checkout works too. The **same folder** must contain [SKILL.md](SKILL.md), `agents/`, `assets/`, `references/` and `scripts/`. Rename a GitHub source archive's outer folder to `amichong-blender-pro` if needed.
 3. Open a terminal in that folder. If standalone Python is available, run the offline integrity check below. Alternatively use Blender’s bundled Python through the [background tests](CONTRIBUTING.md).
 4. For a trial, point your agent directly at the root `SKILL.md`. For project discovery in Codex, place the entire folder at `.agents/skills/amichong-blender-pro/` under the project. Keep an existing installation separate. If a host lists nested skills too, select **$amichong-blender-pro** explicitly. Bundled guides are reference material.
 5. Work on a saved copy. Put previews, approval records and deliverables in your project. A background process sees only saved data.
@@ -118,7 +138,7 @@ The [ten checks](references/production.md) cover UV0 preservation, lightmap UVs,
 
 ## Scope and privacy
 
-- The motion tests use a synthetic rig and one Action slot. Verify your rig, weighting, timing and retargeting separately. Sampled clearance checks can miss contacts between frames. FBX readback in Blender does not verify Unreal Engine playback.
+- The included motion tests use synthetic rigs. Check the active Action slot before sampling. Verify your rig, weighting, timing and retargeting separately. Sampled clearance checks can miss contacts between frames. FBX readback in Blender does not verify Unreal Engine playback.
 - Tested locally with Windows x64, Blender 5.3.0 and Python 3.13. Tests use disposable scenes. Other OS and Blender versions, live MCP and Unreal Editor import are unverified. Some previews need a working graphics context.
 - Run `check_export` only in a disposable background Blender. It resets the scene. If an FBX must embed edited pixels, use `export_with_images` on eligible static mesh copies and inspect the reimported pixels separately. Matching geometry cannot prove texture freshness.
 - The included local tests use synthetic objects. No cloud service or download is required for them. Review external tools separately. Some upstream documentation describes optional remote services or launchers. A connected agent or MCP server has its own data handling.
@@ -126,4 +146,4 @@ The [ten checks](references/production.md) cover UV0 preservation, lightmap UVs,
 
 ## License
 
-The integration, its original documentation and examples are licensed under [GPL-3.0-or-later](LICENSE). The three upstream projects retain their MIT notices and applicable file-specific terms. See [third-party notices](THIRD_PARTY_NOTICES.md) for exact revisions, authors and the add-on template declaration. [Changelog](CHANGELOG.md)
+The integration and original contributions to the guides and examples are licensed under [GPL-3.0-or-later](LICENSE). The material study identifies CC0 inputs and the conditions of the optional model separately. The three upstream projects retain their MIT notices and applicable file-specific terms. See [third-party notices](THIRD_PARTY_NOTICES.md) for exact revisions, authors and the add-on template declaration. [Changelog](CHANGELOG.md)

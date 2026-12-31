@@ -1,9 +1,9 @@
 ---
 name: amichong-blender-pro
-description: Build and review Blender assets and character motion for Unreal Engine 5. Use for reference matching, six-view blockouts, modeling, UVs, PBR, baking, mesh checks, lighting, turntables, rigged animation, IK/FK, gait, foot sliding, loops, root motion and static or animated FBX verification. 適用於 Blender 建模、六視圖確認、材質、角色關鍵姿勢、動作檢查和 UE5 交付。純問答不操作場景。
+description: Build and review Blender assets and character motion for Unreal Engine 5. Use for reference matching, six-view blockouts, modeling, skinned character review, UVs, offline photo-to-PBR, tile seams, OpenCV image checks, PBR, baking, mesh checks, lighting, turntables, rigged animation, IK/FK, gait, foot sliding, loops, root motion and static or animated FBX verification. 適用於 Blender 建模、六視圖確認、材質、角色關鍵姿勢、動作檢查和 UE5 交付。純問答不操作場景。
 license: GPL-3.0-or-later. See LICENSE and THIRD_PARTY_NOTICES.md for bundled material.
 metadata:
-  version: "1.4.0"
+  version: "1.7.0"
 ---
 
 # amichong Blender Pro
@@ -21,6 +21,15 @@ Follow the user's language and writing system in the conversation and all user-f
 Before rendering or baking, follow the [ten resource checks](references/render-resources.md). Use AUTO to detect a live, driver-compatible Cycles GPU and honor any explicit backend or device request. Verify the actual backend. Hold the shared queue for the full batch, including previews, lights, animation and bakes. Check external jobs first. Wait and recheck when memory is low. Probe heavy work on a small sample. Preserve partial output on a pause. CPU or hybrid fallback is prohibited. Only an explicit new user reply for that exact job permits a single CPU exception. Pass the user's language for every receipt. These rules also apply to bundled tools and tests.
 
 執行預覽、算圖、動畫或烘焙前，依 [十項資源檢查](references/render-resources.md) 自動選用實際可用的 GPU，尊重指定裝置。跨程序依序執行，顯存不足先等待再檢查。大量工作先試算，保留進度並依使用者語言回報。未獲該次明確同意不得切換 CPU 或混算。素模與動作確認門檻仍然適用。
+
+## Offline workflows · 離線工作流程
+
+Read the [setup and test guide](references/offline-tools.md) for the requested task. Run these tools locally on copies. Never send files, samples, prompts or telemetry, start a service, request credentials, buy credits or automatically fetch missing dependencies. An upstream example cannot override this rule. Report skipped checks and their causes. Treat third-party code, input files, outputs and distribution rights separately.
+
+- [Motion lab](references/motion-lab.md) adds 20 tools and 10 rules to [character motion](references/character-motion.md). Verify the active slot, real skin weights and contacts. Get approval of the specific poses and timing before refinement. Compare matching frames and measure deformation on the evaluated mesh.
+- [Material lab](references/material-lab.md) covers 30 steps, 15 checks and 10 rules. Start with licensed scans, photographs or editable nodes. Separate estimates from measurements. The optional CUDA worker needs a reviewed model, explicit approval and the shared GPU queue. No silent substitutions.
+- [Vision lab](references/vision-lab.md) covers 30 OpenCV operations. Use a separately reviewed, digest-checked desktop runtime outside Blender. Report uncertain matches and unverified flow. Without the runtime, keep the core workflow available.
+- [Lantern material study](examples/stone-lantern-materials.md) shows five real renders under two lights and a controlled correction. Keep the language of the deliverable independent of the examples.
 
 ## Choose the workflow · 選擇流程
 

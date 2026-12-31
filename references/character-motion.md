@@ -1,5 +1,7 @@
 # 角色動作、檢查與交付
 
+v1.5.0 補充 [離線動作生成、蒙皮檢查與互動報告](motion-lab.md)。先套用十項長期規範。下列 15 項流程與確認條件仍有效。
+
 先查 [索引](catalog.md) 內 blender-animation、scenario-blender-animation 的相關段落。來源庫由 integration.verify() 先核對。若缺骨架或蒙皮有誤，再依 blender-character-rigging 與 scenario-blender-rigging 處理。靜態模型、動畫、對外發布分別核准。不得為測試動作修改即時使用者場景。只讀檢查可在指定副本執行。寫入、影片、FBX 使用隔離背景 Blender 與新目錄。
 
 ```python

@@ -1,5 +1,11 @@
 # Changelog · 版本紀錄
 
+## v1.7.0
+
+Review skinned character motion with 20 tools and 10 rules. Build and check PBR materials with 30 features, 15 checks and 10 rules. Inspect references, maps and motion with 30 optional OpenCV tools. Compare five real lantern finishes and a controlled colour correction in the English guide. Use local workers without additional APIs or automatic downloads.
+
+整合 20 項動作工具及 10 項規範、30 項材質功能及 15 項檢查與 10 項規範、30 項選配 OpenCV 影像工具。英文教學加入石燈籠五種材質和同一張實拍底色修正的對比。各流程在本機運作，不增加外部 API 或自動下載。
+
 ## v1.4.0
 
 Cycles now detects usable GPUs across five backends. Render jobs run one at a time, check memory and test heavy workloads at low resolution. CPU rendering requires explicit approval for each job.

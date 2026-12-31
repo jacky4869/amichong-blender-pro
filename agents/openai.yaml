@@ -1,4 +1,4 @@
 interface:
   display_name: "amichong Blender Pro"
-  short_description: "Blender modeling, PBR, motion review and UE5 FBX checks"
+  short_description: "Blender modeling, motion, offline PBR, OpenCV and UE5 checks"
   default_prompt: "Use $amichong-blender-pro for my Blender asset. Show six views for a new model or key poses and timing for a new action. Wait for my approval before refining that version."

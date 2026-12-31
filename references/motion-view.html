@@ -1,0 +1,171 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Motion Review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d161e;color:#edf6fa;font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif}
+main{max-width:1240px;margin:auto;padding:22px 4% 42px}
+small,p{color:#a0b7c5}header,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+header{justify-content:space-between}header small{font-weight:650;letter-spacing:2px;color:#6bdecb}
+h1{font-size:clamp(20px,3vw,32px);margin:5px 0 15px}h2{font-size:19px;margin-top:25px}
+.bar{margin:10px 0}select,button,.upload,input[type=number]{appearance:auto;background:#233440;color:inherit;border:1px solid #374f60;border-radius:7px;padding:7px 10px;font:inherit}
+label{display:inline-flex;align-items:center;gap:7px}button,.upload,select,input[type=range]{cursor:pointer}button:hover,select:hover,.upload:hover{background:#345264}button:disabled{opacity:.4}
+input{accent-color:#50d4c1}input[type=range]{width:96px}input[type=number]{width:77px}
+#play{background:#69dfcb;color:#0d2426;font-weight:700;min-width:90px}
+#box{background:#132430;border:1px solid #293e4b;border-radius:14px;position:relative;overflow:hidden}
+canvas{width:100%;display:block;height:clamp(300px,48vh,570px);cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#pos{font:600 16px ui-monospace,monospace}#time{width:100%;margin:0}
+#rail{position:relative;margin:0 8px;height:11px}#rail i{height:10px;background:#ffb747;position:absolute;width:3px;top:0}
+#event{color:#ffca72;flex:1;min-width:140px}#media{color:#b7ecf5}#reference{display:none}#ref:checked~#reference{display:flex}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:9px 8px;border-bottom:1px solid #293e4b;text-align:right}th{color:#a5c0cf}td:first-child,th:first-child{text-align:left}th:nth-child(3){color:#9fc6ff}th:last-child{color:#67e2c5}
+#empty{margin:5em auto;text-align:center}.muted{font-size:13px;color:#97acbb}
+[hidden]{display:none!important}:focus-visible{outline:3px solid #ffca72}
+@media(max-width:580px){.bar{gap:7px}button,select,.upload{padding:6px 7px}td,th{padding:8px 4px}body{font-size:13px}}
+</style></head><body>
+<div id="empty">Motion Review · Generate a report with motion_review.write()</div>
+<main hidden><header><small>AMICHONG　 /　 MOTION REVIEW</small><span id="pos"></span></header>
+<h1></h1>
+<div class="bar"><label><span data-i="5"></span><select id="layout"></select></label><select id="cam"></select>
+<button id="reset" data-i="13"></button><label><input type="checkbox" id="follow" checked><span data-i="30"></span></label>
+<label><input type="checkbox" id="names"><span data-i="35"></span></label>
+<label id="divider" hidden><span data-i="32"></span><input id="split" type="range" value="50"></label></div>
+<div id="box"><canvas id="board"></canvas></div>
+<div class="bar"><button id="play"></button><button id="prev">−1</button><button id="next">+1</button>
+<label><span data-i="4"></span><select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option></select>×</label>
+<small data-i="24"></small></div>
+<div id="rail"></div><input type="range" min="0" step="1" id="time" value="0">
+<div class="bar"><button data-i="19" id="back"></button><button data-i="20" id="ahead"></button>
+<label><span data-i="36"></span><select id="filter"></select></label><span id="event"></span></div>
+<div class="bar"><button data-i="14" id="choose"></button><input type="file" id="file" accept="video/mp4,video/webm,video/ogg" hidden>
+<span id="media" class="muted"></span></div>
+<div class="bar" id="vidtools" hidden><button id="clear" data-i="15"></button>
+<label><span data-i="16"></span><input type="number" step="0.01" value="0" id="offset"></label>
+<label><span data-i="17"></span><input type="range" value="70" id="alpha"></label>
+<label><span data-i="28"></span><input type="range" min="25" max="280" value="100" id="fit"></label>
+<label><span data-i="33"></span><input id="ox" type="range" min="-100" max="100" value="0"></label>
+<label><span data-i="34"></span><input id="oy" type="range" min="-100" max="100" value="0"></label></div>
+<video id="ref" muted playsinline hidden></video>
+<h2 data-i="23"></h2><table><thead><tr><th data-i="21"></th><th data-i="41"></th><th data-i="0"></th><th data-i="1"></th></tr></thead><tbody></tbody></table>
+<p data-i="25"></p></main>
+<script>
+"use strict";
+const data=/*DATA*/null;
+if(data) init(data);
+function init(D){
+ const $=id=>document.getElementById(id), L=D.l, C=$("board"),ctx=C.getContext("2d"),V=$("ref");
+ $("empty").hidden=true;document.querySelector("main").hidden=false;
+ document.documentElement.lang=D.lang; document.title=document.querySelector("h1").textContent=D.title;
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=L[+e.dataset.i]);
+ function options(id,values){values.forEach((s,i)=>$(id).add(new Option(s,i)))}
+ options("layout",[L[6],L[7],L[8],L[31]]);options("cam",L.slice(9,13));
+ const reasons=[...new Set(D.flags.map(f=>f[2]))];options("filter",[L[37],...reasons]);
+ D.metrics.forEach(row=>{const tr=document.querySelector("tbody").insertRow();
+ row.forEach(v=>tr.insertCell().textContent=typeof v==="number"?Number(v.toFixed(4)).toString():v)});
+ let n=0,N=D.clips[0].length,yaw=.43,pitch=.12,zoom=1,drag=null,last=0,run=false,source="",valid=false;
+ $("time").max=N-1;$("time").ariaLabel=L[39];$("play").textContent=L[2];
+ const colors=["#91baff","#62e4c4"],all=D.clips.flat(),origin=all[0][D.center];
+ let radius=0,wide=0;
+ for(const row of all) for(const p of row){
+   const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
+   radius=Math.max(radius,dist(p,row[D.center]));wide=Math.max(wide,dist(p,origin))
+ }
+ let flags=[],stops=[];
+ function marks(){
+  flags=D.flags.filter(x=>!+$("filter").value||x[2]===reasons[+$("filter").value-1]);
+  stops=[...new Set(flags.map(f=>f[0]))];$("rail").replaceChildren();
+  stops.forEach(i=>{let b=document.createElement("i");b.style.left=(100*i/(N-1))+"%";$("rail").appendChild(b)});
+  $("back").disabled=$("ahead").disabled=!stops.length;
+ }
+ function draw(){
+  const w=C.clientWidth,h=C.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+  if(C.width!==Math.round(w*dpr)||C.height!==Math.round(h*dpr)){C.width=Math.round(w*dpr);C.height=Math.round(h*dpr)}
+  const g=ctx;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+  const mode=+$("layout").value, split=w*$("split").value/100, pair=mode===0||mode===3;
+  const slot=pair?w/2:w,center=$("follow").checked?D.clips[1][n][D.center]:origin;
+  const size=zoom*Math.min(slot*.48,h*.433)/Math.max(.001,$("follow").checked?radius:wide);
+  const bad=flags.filter(x=>x[0]===n);
+  $("divider").hidden=mode!==2;
+  function panel(i,view,theta,phi){
+   const x=view*slot, ox=x+slot/2,oy=h*.53;
+   g.save();g.beginPath();g.rect(x,0,slot,h);g.clip();
+   if(mode===2){g.beginPath();g.rect(i?split:0,0,i?w-split:split,h);g.clip()}
+   const a=Math.cos(theta),b=Math.sin(theta),c=Math.cos(phi),d=Math.sin(phi);
+   function project(p){
+    let [X,Y,Z]=p.map((v,j)=>v-center[j]);let q=b*X+a*Y;
+    return [ox+size*(a*X-b*Y),oy-size*(d*q+c*Z),c*q-d*Z]
+   }
+   function line(p,q,width,color){
+    g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.lineWidth=width;g.strokeStyle=color;g.stroke()
+   }
+   if(mode!==1||!i){
+    const u=Math.max(radius/4,.001),cx=Math.round(center[0]/u),cy=Math.round(center[1]/u);
+    for(let j=-10;j<=10;j++){
+      line(project([(cx+j)*u,(cy-10)*u,0]),project([(cx+j)*u,(cy+10)*u,0]),1,"#25404b");
+      line(project([(cx-10)*u,(cy+j)*u,0]),project([(cx+10)*u,(cy+j)*u,0]),1,"#25404b")
+    }
+    if(valid&&V.readyState>=2){
+     const k=Math.min(slot/V.videoWidth,h/V.videoHeight)*$("fit").value/100;
+     g.globalAlpha=$("alpha").value/100;
+     g.drawImage(V,ox-k*V.videoWidth/2+slot*$("ox").value/100,h/2-k*V.videoHeight/2+h*$("oy").value/100,V.videoWidth*k,V.videoHeight*k);
+     g.globalAlpha=1
+    }
+   }
+   const pts=D.clips[i][n].map(project), order=pts.map((p,j)=>j).sort((r,s)=>pts[s][2]-pts[r][2]);
+   const col=colors[i];g.lineCap="round";if(mode===1&&!i)g.globalAlpha=.67;
+   for(const j of order){
+     const p=pts[j],par=D.pa[j], r=Math.max(2,Math.min(5,slot/110));
+     if(par>=0){line(pts[par],p,2*r+3,"#0c1b28");line(pts[par],p,1.25*r,col)}
+   }
+   for(const j of order){
+     const p=pts[j],mark=bad.some(x=>x[1]===j);
+     g.fillStyle=mark?"#ffb747":"#eefbff";g.beginPath();g.arc(p[0],p[1],mark?7:3.3,0,Math.PI*2);g.fill();
+     if(mark||$("names").checked){g.font="12px system-ui";g.fillText(D.names[j],p[0]+8,p[1]-5)}
+   }
+   g.globalAlpha=1;g.fillStyle=col;g.font="bold 14px system-ui";
+   g.fillText((mode===3?L[1]+" · "+L[10+view]:L[i]),x+14+(mode===1&&i?slot*.50:mode===2&&i?split:0),26);g.restore()
+  }
+  if(mode===3){panel(1,0,0,0);panel(1,1,Math.PI/2,0)}
+  else{panel(0,0,yaw,pitch);panel(1,pair?1:0,yaw,pitch)}
+  if(pair||mode===2){g.fillStyle="#76909c";g.fillRect(pair?w/2:split,0,1.5,h)}
+  $("time").value=n;$("pos").textContent=L[18]+" "+(n+D.first)+" / "+(D.first+N-1)+" · "+(n/D.fps).toFixed(3)+" s · "+D.fps+" fps";
+  $("event").textContent=bad.map(e=>D.names[e[1]]+" · "+e[2]).join("   |   ")||(stops.length?L[29]+" × "+stops.length:L[38])
+ }
+ function seek(i){
+  n=(i%N+N)%N;let t=n/D.fps+Number($("offset").value);
+  valid=!!source&&isFinite(V.duration)&&t>=0&&t<V.duration;
+  if(valid){if(Math.abs(V.currentTime-t)>.0001)V.currentTime=t;$("media").textContent=L[40]+" · "+t.toFixed(3)+" s"}
+  else if(source)$("media").textContent=L[26];draw()
+ }
+ function pause(){run=false;$("play").textContent=L[2];cancelAnimationFrame(raf)}
+ let raf=0;
+ function tick(t){if(!run)return;const ms=1000/D.fps/Number($("speed").value),steps=Math.floor((t-last)/ms);
+   if(steps>=1){last+=steps*ms;seek(n+steps)}raf=requestAnimationFrame(tick)}
+ $("play").onclick=()=>{if(run)return pause();run=true;last=performance.now();$("play").textContent=L[3];raf=requestAnimationFrame(tick)};
+ function go(i){pause();seek(i)}
+ $("prev").onclick=()=>go(n-1);$("next").onclick=()=>go(n+1);$("time").oninput=e=>go(+e.target.value);
+ $("back").onclick=()=>go([...stops].reverse().find(i=>i<n)??stops[stops.length-1]);
+ $("ahead").onclick=()=>go(stops.find(i=>i>n)??stops[0]);
+ $("filter").onchange=()=>{marks();draw()};
+ $("cam").onchange=()=>{[yaw,pitch]=[[.43,.12],[0,0],[Math.PI/2,0],[0,Math.PI/2]][+$("cam").value];draw()};
+ $("reset").onclick=()=>{zoom=1;$("cam").value=0;$("cam").onchange()};
+ for(const key of ["layout","follow","names","split","fit","alpha","ox","oy"])$(key).oninput=draw;
+ C.onpointerdown=e=>{C.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
+ C.onpointermove=e=>{if(!drag||+$("layout").value===3)return;
+   yaw=drag[2]+(e.clientX-drag[0])*.01;pitch=Math.max(-1.57,Math.min(1.57,drag[3]+(e.clientY-drag[1])*.01));$("cam").value=0;draw()};
+ C.onlostpointercapture=C.onpointerup=C.onpointercancel=()=>drag=null;
+ C.onwheel=e=>{e.preventDefault();zoom=Math.max(.2,Math.min(6,zoom*Math.exp(-e.deltaY*.001)));draw()};
+ document.onkeydown=e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;
+  if(["ArrowRight","ArrowLeft"," "].includes(e.key)){e.preventDefault();if(e.key===" ")$("play").click();else go(n+(e.key==="ArrowRight"?1:-1))}};
+ function release(){if(source)URL.revokeObjectURL(source);valid=false;source="";V.removeAttribute("src");V.load();$("media").textContent="";$("vidtools").hidden=true}
+ $("choose").onclick=()=>$("file").click();$("file").onchange=e=>{
+  const file=e.target.files[0];if(!file)return;pause();release();e.target.value="";
+  if(!["video/mp4","video/webm","video/ogg"].includes(file.type)){$("media").textContent=L[27];return}
+  source=URL.createObjectURL(file);V.src=source;$("vidtools").hidden=false
+ };
+ V.onloadedmetadata=()=>seek(n);V.onseeked=V.onloadeddata=draw;
+ V.onerror=()=>{if(source){valid=false;$("media").textContent=L[27];draw()}};
+ $("offset").oninput=()=>go(n);$("clear").onclick=()=>{release();draw()};
+ window.addEventListener("pagehide",()=>{pause();release()});window.addEventListener("resize",draw);
+ marks();seek(0)
+}
+</script></body></html>

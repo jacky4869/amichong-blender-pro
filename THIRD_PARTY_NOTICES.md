@@ -21,7 +21,7 @@ The [source lock](assets/BlenderSources/sources.lock.json) records the full comm
 ### Individual notices and exclusions
 
 - EL4CTEO's [Blender add-on template manifest](assets/BlenderSources/el4cteo/skills/blender-addon-development/assets/addon_template/blender_manifest.toml) declares `SPDX:GPL-3.0-or-later` for that template. Its placeholder maintainer is sample data. The template is included as a reference and is never installed by this integration.
-- Scenario documentation credits Blender Studio CC-BY examples. The referenced Blender Studio model files, test fixtures and external media are not bundled. The [window examples](examples/README.md) contain original Blender renders of two test objects. The [first stone lantern](examples/stone-lantern-v01.md) and [second study](examples/stone-lantern.md) share one original reference made with OpenAI image generation. The project supplies Blender renders, technical views and silhouette overlays derived from this study. The motion tests create synthetic rigs in Blender. No external photographs, texture packs or models were imported.
+- Scenario documentation credits Blender Studio CC-BY examples. The referenced Blender Studio model files, test fixtures and external media are not bundled. The [window examples](examples/README.md) contain original Blender renders of two test objects. The [first stone lantern](examples/stone-lantern-v01.md) and [second study](examples/stone-lantern.md) share one original reference made with OpenAI image generation. The project supplies Blender renders, technical views and silhouette overlays derived from this study. The motion tests create synthetic rigs in Blender. The original modeling walkthroughs use no external photographs, texture packs or models. The additional material study has separate inputs listed below.
 - Blender, Unreal Engine, Codex, MCP servers and external services are separate products. Their binaries, accounts and service access are not included. Check the terms of any reference material, fonts, models or textures you supply separately.
 
 ## Verification
@@ -29,3 +29,18 @@ The [source lock](assets/BlenderSources/sources.lock.json) records the full comm
 Run `python -IB scripts/integration.py` from the root to compare the bundled bytes with the lock. To check provenance, compare the originals at the pinned commits as well. A matching local lock alone cannot establish who supplied a package.
 
 固定版本、路徑及檔案雜湊可在來源清單中逐一查閱。附帶範本的授權以其 manifest 為準。上游文件中提到的外部素材、軟體及雲端服務不包含在發行檔內。
+
+## Additional lantern renders and optional software
+
+The [v02 material study](examples/stone-lantern-materials.md) distributes original rendered views and measurements. The GPL terms for our contributions do not change the status of the underlying CC0 assets or relicense a model. No external photograph, scan set, weight, prompt, reference video, rig or Blender project is bundled as a source file.
+
+| Use | Provenance and limits |
+|---|---|
+| B and E | Charlotte Baglioni, [Granite Tile 03](https://polyhaven.com/a/granite_tile_03), [Poly Haven CC0](https://polyhaven.com/license). Commercial reuse and adaptation of the asset are permitted. |
+| C and C+ | Tomwsulcer, [Granite slab up close](https://commons.wikimedia.org/wiki/File:Granite_slab_up_close.jpg), CC0 1.0. Commercial adaptation is permitted. The study uses a rectified and rebalanced derivation. |
+| D and E | Selected colour and masked contributions generated locally with SDXL Base 1.0. [CreativeML Open RAIL++-M](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md) includes use restrictions. The licensor generally claims no rights in outputs. Users remain responsible for lawful use. This review covers the stone illustration only. It grants no model distribution rights or exclusivity. |
+| C+ analysis | [OpenCV 5.1](https://opencv.org/license/) uses Apache-2.0. The [Python packaging scripts](https://github.com/opencv/opencv-python#licensing) use MIT. Binary packages carry additional terms including LGPL-2.1 for FFmpeg. The tested build disabled non-free algorithms. |
+
+Optional external dependencies remain separate. Review their exact builds, applicable notices and bundled components before redistribution. Examples include [NumPy](https://numpy.org/doc/stable/license.html), [Pillow](https://pillow.readthedocs.io/en/stable/about.html#license), [ComfyUI](https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE), [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE) and [Safetensors](https://github.com/safetensors/safetensors/blob/main/LICENSE). Other model outputs require independent provenance and use review. None of those runtimes or models is included.
+
+原創整合內容依 GPL-3.0-or-later 散布，保留三套上游授權。B、C、C+ 和 E 使用的原始掃描或照片採 CC0，允許商用改作。D、E 的 SDXL 部分須遵守模型使用限制。這次核對僅涵蓋石材示範。發行內容僅含算圖與說明，未附原始素材、權重或外部執行環境。另行散布工具或製作其他商品須依實際內容查核。

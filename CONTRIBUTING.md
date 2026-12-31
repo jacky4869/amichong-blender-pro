@@ -10,11 +10,11 @@ Use a **new working copy** in a directory where you can write to its parent. Sta
 
 ```sh
 python -IB scripts/integration.py
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 7 --python scripts/regression.py -- ../amichong-qa/flow-01
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 7 --python scripts/production_regression.py -- ../amichong-qa/checks-01
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 7 --python scripts/visual_regression.py -- ../amichong-qa/visual-01
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 7 --python scripts/motion_regression.py -- ../amichong-qa/motion-01
-blender --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 7 --python scripts/motion_regression.py -- readback ../amichong-qa/motion-01
+blender --background --factory-startup --disable-autoexec --offline-mode --threads 4 --python-exit-code 7 --python scripts/regression.py -- ../amichong-qa/flow-01
+blender --background --factory-startup --disable-autoexec --offline-mode --threads 4 --python-exit-code 7 --python scripts/production_regression.py -- ../amichong-qa/checks-01
+blender --background --factory-startup --disable-autoexec --offline-mode --threads 4 --python-exit-code 7 --python scripts/visual_regression.py -- ../amichong-qa/visual-01
+blender --background --factory-startup --disable-autoexec --offline-mode --threads 4 --python-exit-code 7 --python scripts/motion_regression.py -- ../amichong-qa/motion-01
+blender --background --factory-startup --disable-autoexec --offline-mode --threads 4 --python-exit-code 7 --python scripts/motion_regression.py -- readback ../amichong-qa/motion-01
 ```
 
 **Use a fresh output directory for each suite.** The final readback command must use the motion folder created by the preceding command. Launch it in a separate factory session after the first pass exits successfully. Keep the generated FBX and its proof file together. Keep assertions enabled. These suites construct fixtures, bake maps, save files and reset the test scene. Never paste them into a live scene, attach a project file or reuse a simulated approval.
@@ -45,3 +45,11 @@ blender --background --factory-startup --disable-autoexec --threads 4 --python-e
 Review filenames, the staged diff and all image metadata. Never include real client assets, reference images without permission, machine paths, copied confirmation text, raw test output, secrets, local MCP configuration or backup archives. Check ignored patterns as well as tracked files. If you encounter sensitive data, remove it from a proposed submission and contact the maintainer privately without posting the data itself.
 
 逐一檢查檔名、待提交差異及圖片內嵌資訊。不要提交客戶資產、未獲授權的參考圖、個人路徑、真實對話、原始測試輸出、金鑰、本機 MCP 設定或備份壓縮檔。`.gitignore` 只能協助排除部分內容，仍須人工檢查。
+
+## Motion, material and vision tests
+
+Use the [isolated worker commands](references/offline-tools.md) for the additional suites. Recheck active slots and skin binding on a separate, licensed, fully weighted character before production use. Keep each process and output folder separate. A flag for artistic review is distinct from a regression failure. Review an authorized sample in two lighting conditions before relying on a material change.
+
+Open examples/stone-lantern/index.html offline. Check the v01 archive, v02 build, repairs and material link. In the material study test all five finishes in both lights, the swap and reset controls, the correction close-up and keyboard movement at both ends of the divider. Keep the skill and the site on the same set of approved image bytes. The hosted site keeps its own relative paths.
+
+額外測試的環境、參數與缺少相依項目時的處理方式請見[離線工具](references/offline-tools.md)。報告只列可公開重現的步驟和最小必要證據。

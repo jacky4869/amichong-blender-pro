@@ -1,6 +1,6 @@
 # amichong Blender Pro
 
-**v1.4.0** · [English](README.md) · [窗框範例](examples/README.md) · [重跑測試](CONTRIBUTING.md) · [授權與出處](THIRD_PARTY_NOTICES.md)
+**v1.7.0** · [English](README.md) · [窗框範例](examples/README.md) · [重跑測試](CONTRIBUTING.md) · [授權與出處](THIRD_PARTY_NOTICES.md)
 
 用 Codex 在 Blender 製作 UE5 資產，檢查模型與角色動作。新模型先看六視圖，新動作先看關鍵姿勢和節奏，由你決定何時細化。已有資產可以直接指定檢查或匯出範圍。
 
@@ -19,6 +19,16 @@
 下載包保留兩版圖文教學和離線圖片，另可查看 [v01 原始教學](examples/stone-lantern-v01.md)及[早期燈光比較](https://jacky4869.github.io/amichong-blender-pro/#compare-light)。套件未收錄 Blender 工程檔。
 
 [圖說和報告](references/multilingual-output.md)沿用你的語言，也可以為不同交付物分別指定。
+
+### 同一座燈籠，五種石材做法
+
+[拖曳比較五種材質](https://jacky4869.github.io/amichong-blender-pro/materials/) · [查看實拍修正近照](https://jacky4869.github.io/amichong-blender-pro/materials/#correction) · [圖文與測量方式](examples/stone-lantern-materials.md)
+
+| 原程序材質 | 掃描花崗岩 | 實拍轉 PBR | 本機生成底色 | 掃描與局部修補 |
+|:---:|:---:|:---:|:---:|:---:|
+| ![原程序石材](examples/stone-lantern/materials/A-studio.png) | ![掃描](examples/stone-lantern/materials/B-studio.png) | ![實拍](examples/stone-lantern/materials/C-studio.png) | ![本機生成](examples/stone-lantern/materials/D-studio.png) | ![混合](examples/stone-lantern/materials/E-studio.png) |
+
+切換主光和斜光，觀察蓮座及柱身。實拍版只調整底色，低頻亮度變化由 16.4% 降至 6.4%，疑似重複區塊由 20 對降到 14 對。天然礦物也會出現相近紋理。解壓縮後，使用瀏覽器開啟 [英文互動教學](examples/stone-lantern/index.html) 即可離線查看。
 
 ## 窗框檢查
 
@@ -49,6 +59,16 @@ amichong Blender Pro 將這些需求整合進 Codex 的建模流程，讓創作�
 
 我們希望減少重複的技術工作，讓創作者保有美術決策權。
 
+## v1.7.0 新增的離線工具
+
+| 版本 | 可以做什麼 |
+|---|---|
+| [v1.5 動作](references/motion-lab.md) | 20 項工具與 10 項規範。檢查蒙皮權重、步態、落腳、關節與變形，使用同時間軸的互動報告核對修正。 |
+| [v1.6 材質](references/material-lab.md) | 30 項功能、15 項自動檢查與 10 項規範。從照片製作平鋪 PBR、建立本機索引，檢查接縫、法線方向和光照殘留。 |
+| [v1.7 OpenCV](references/vision-lab.md) | 30 項影像工具。校正照片與相機、比對輪廓、找相似紋理，標記局部變化及待複核的動作循環。 |
+
+[安裝條件與驗證指令](references/offline-tools.md)。這些流程不需要額外服務、付費 API 或帳號。照片工具使用獨立 Python、NumPy 和 Pillow。OpenCV 另需明確指定已審查的環境和摘要。選用的本機 SDXL 推論需事先取得相容 CUDA 環境、權重與使用許可。均不自動下載。原有 Blender 流程可單獨使用。
+
 ## v1.4.0 跨品牌 GPU 算圖
 
 Cycles 自動偵測 OptiX、CUDA、HIP、oneAPI 和 Metal 的可用裝置，也能指定一張 GPU。預覽、烘焙、動畫共用排程，大量作業先以小圖試算。每次改用 CPU 算圖都必須取得你對該工作的明確同意。
@@ -68,7 +88,7 @@ v1.3.0 合併收錄先前開發的視覺工具與角色動作流程。數據能�
 ## 安裝與使用
 
 1. 建議使用實測版本 **Blender 5.3.0**。搭配支援技能的代理工具，透過獨立背景 Blender 或已設定且信任的 Blender MCP 操作。背景測試不需要 MCP、API 金鑰或額外安裝外掛。
-2. 將 `amichong-blender-pro-v1.4.0.zip` 解壓到新的短路徑，也可以使用 Git 取得的副本。確認 [SKILL.md](SKILL.md)、`agents/`、`assets/`、`references/` 和 `scripts/` 在同一層。如果下載的是 GitHub 自動產生的原始碼壓縮檔，可將外層目錄改名為 `amichong-blender-pro`。
+2. 將 `amichong-blender-pro-v1.7.0.zip` 解壓到新的短路徑，也可以使用 Git 取得的副本。確認 [SKILL.md](SKILL.md)、`agents/`、`assets/`、`references/` 和 `scripts/` 在同一層。如果下載的是 GitHub 自動產生的原始碼壓縮檔，可將外層目錄改名為 `amichong-blender-pro`。
 3. 在該資料夾開啟終端機。電腦有獨立 Python 時，先執行下方離線校驗。也能直接用 Blender 內建 Python 跑[背景測試](CONTRIBUTING.md)。
 4. 初次試用可直接請代理讀取根目錄的 `SKILL.md`。要讓 Codex 在專案內找到它，可將整個資料夾放到專案的 `.agents/skills/amichong-blender-pro/`。保留其他安裝版本，避免覆蓋。若工具同時列出內附的子技能，請明確指定 **$amichong-blender-pro** 作為整合入口。
 5. 用已存檔的副本開始。將預覽、確認紀錄和交付檔保存在專案裡。獨立背景程序看不到即時場景中未儲存的變更。
@@ -111,7 +131,7 @@ python -IB scripts/integration.py
 
 ## 相容性及隱私
 
-- 動作測試使用合成骨架和單一 Action Slot。實際角色的權重、節奏及重定向需分別複核。間隙抽樣可能漏掉幀與幀之間的碰撞。Blender 的 FBX 回讀不能證明 Unreal Engine 播放正確。
+- 隨附動作測試使用合成骨架，取樣前先檢查目前的 Action Slot。實際角色的權重、節奏及重定向需分別複核。間隙抽樣可能漏掉幀與幀之間的碰撞。Blender 的 FBX 回讀不能證明 Unreal Engine 播放正確。
 - 已在 Windows x64、Blender 5.3.0 及 Python 3.13 的環境驗證。測試使用獨立場景。其他作業系統、Blender 版本、即時 MCP 和 Unreal Editor 匯入尚未實測。部分預覽需要可用的圖形環境。
 - `check_export` 會重設整個場景，只能在可丟棄的獨立背景 Blender 使用。FBX 需要內嵌最新貼圖時，請對符合條件的靜態網格副本使用 `export_with_images`，另行比對回讀像素。幾何正常仍可能讀到舊圖。
 - 隨附測試使用合成物件，無須下載檔案或呼叫雲端。上游文件另有外部服務或啟動器等選用說明，啟用前請先檢查。連接的代理工具及 MCP 伺服器另有各自的資料處理方式。
@@ -119,4 +139,4 @@ python -IB scripts/integration.py
 
 ## 授權
 
-自製整合層、說明及合成範例採 [GPL-3.0-or-later](LICENSE)。三個上游專案保留原始 MIT 聲明與個別檔案條款。固定版本、作者與外掛範本宣告見[第三方授權](THIRD_PARTY_NOTICES.md)。另見[版本紀錄](CHANGELOG.md)。
+自製整合層、說明及合成範例採 [GPL-3.0-or-later](LICENSE)。材質範例另列 CC0 來源和選配模型的使用條件。三個上游專案保留原始 MIT 聲明與個別檔案條款。固定版本、作者與外掛範本宣告見[第三方授權](THIRD_PARTY_NOTICES.md)。另見[版本紀錄](CHANGELOG.md)。
