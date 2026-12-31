@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Compare five stone finishes in Blender, then inspect a controlled OpenCV correction on the same lantern in two lights and close-up.">
+<title>Reading the stone · Japanese lantern v02 · amichong Blender Pro</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="study.css">
+<script src="study.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to comparison</a>
+<header><div class="wrap">
+<a class="brand" href="../index.html"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="currentColor"/><path d="M24 6Q19 12 24 13Q29 12 24 6ZM17 17L24 14L31 17L39 21L35 23H13L9 21ZM19 24V31H29V24M16 32H32M22 34L21 39M26 34L27 39M17 40H31M24 26V29" stroke="#fff" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>amichong <span>Blender Pro</span></a>
+<nav aria-label="Chapters"><a href="../index.html#build">The build</a><a href="../index.html#compare">Repairs</a><a href="#method">Method</a><a href="#sources">Sources</a></nav>
+</div></header>
+<main id="compare">
+<div class="wrap title">
+<div><p class="kicker">Japanese stone lantern &nbsp; / &nbsp; v02</p><h1>Reading the stone</h1></div>
+<p>Start with the same carving in five finishes. Then isolate a single change to the photograph and see where the stone keeps its grain.</p>
+</div>
+<section class="wrap" aria-label="Comparison bench">
+<div class="tabs" aria-label="Study"><a id="finishes" href="#finishes" aria-current="page">01 &nbsp; Five finishes</a><a id="correction" href="#correction">02 &nbsp; Photo correction</a></div>
+<noscript><p>Enable JavaScript to move the divider or open the <a href="C-detail.png">original</a> and <a href="F-detail.png">corrected</a> close-ups. The procedure and results are below.</p></noscript>
+<div class="bench">
+<figure>
+<div class="mat" id="mat">
+<div id="frame">
+<img id="back" src="B-studio.png" alt="Scanned granite in the studio">
+<img id="front" src="A-studio.png" alt="Procedural stone in the studio">
+<div id="seam" aria-hidden="true"><span>‹&nbsp;›</span></div>
+<input id="wipe" type="range" min="0" max="100" value="50" aria-label="Share of the image showing the left finish" aria-describedby="tip">
+</div>
+<div class="chip left" id="chipL">A</div><div class="chip right" id="chipR">B</div>
+</div>
+<figcaption id="tip"><span>Drag the divider or use the arrow keys.</span> <output id="percent" for="wipe">50%</output></figcaption>
+</figure>
+<div class="panel">
+<section id="pick">
+<h2>What changes in the light?</h2>
+<p>Choose a finish on each side. Look at the roof edge, then the flat stone below the petals.</p>
+<div class="selectors">
+<label>Left<select id="left"><option value="A">A · Procedural</option><option value="B">B · Scan</option><option value="C">C · Photo</option><option value="D">D · Generated</option><option value="E">E · Hybrid</option></select></label>
+<button id="swap" type="button" aria-label="Swap left and right" title="Swap finishes">⇄</button>
+<label>Right<select id="right"><option value="A">A · Procedural</option><option value="B" selected>B · Scan</option><option value="C">C · Photo</option><option value="D">D · Generated</option><option value="E">E · Hybrid</option></select></label>
+</div>
+</section>
+<section id="edit" hidden>
+<h2>Keep the veins. Calm the cast.</h2>
+<p>Only Base Color changed. Follow the pale diagonal streak across the base. Broad colour variation softens while the small pits stay in place.</p>
+<div class="stats"><div><strong>16.4 → 6.4%</strong><span>Broad variation</span></div><div><strong>20 → 14</strong><span>Similar patch pairs</span></div></div>
+</section>
+<fieldset><legend>View</legend><div class="views">
+<button type="button" data-view="studio" aria-pressed="true">Studio</button><button type="button" data-view="rake" aria-pressed="false">Raking light</button><button type="button" data-view="detail" aria-pressed="false" hidden>Close-up</button>
+</div></fieldset>
+<div class="readout" aria-live="polite" aria-atomic="true">
+<div><span id="keyL">A</span><div><h3 id="titleL">Procedural stone</h3><p id="noteL">Look for a quiet shaft and an unbroken silhouette.</p></div></div>
+<div><span id="keyR">B</span><div><h3 id="titleR">Scanned granite</h3><p id="noteR">The dark mineral speckle follows the faces under the roof.</p></div></div>
+</div>
+<div class="foot"><a id="openL" href="A-studio.png" target="_blank" rel="noopener">Left image ↗</a><a id="openR" href="B-studio.png" target="_blank" rel="noopener">Right image ↗</a><button id="reset" type="button">Reset view</button></div>
+</div></div>
+</section>
+<section id="method">
+<div class="wrap"><p class="kicker">Field notes &nbsp; / &nbsp; Blender 5.3</p><h2>How to read the comparison</h2>
+<div class="steps">
+<article><b>01</b><h3>Lock the scene</h3><p>Keep v02 at 31 mesh parts and 551,740 triangles. Change the finish on 17 stone parts. Leave the moss, lamp, carving, camera and exposure in place. For the second light, rotate the three area lights 83° around world Z and keep the inner light fixed.</p></article>
+<article><b>02</b><h3>Check the five finishes</h3><p>A is the original node graph. B uses scanned granite. For C, rectify and rebalance the photograph, then remix the tile. D starts from locally generated colour. E confines a generated correction to a mask over B. Only 4.84% of its base pixels changed. None changed outside the mask.</p></article>
+<article><b>03</b><h3>Inspect the correction</h3><p>For C, reduce the broad illumination field with strength 0.62 and radius 0.018 of the shorter tile edge. Copy Height, ORM and both normal maps from the baseline and verify their hashes. Check the full frame first. Then move across the collar in the close-up and look for lost grain.</p></article>
+</div></div></section>
+<section class="wrap measures">
+<div><p class="kicker">v1.6 → v1.7 &nbsp; / &nbsp; Finish C</p><h2>What the numbers mean</h2>
+<p>One 1,024 px tile spans an estimated 0.45 m. Box projection and 1.4 mm bump relief give a studio preview. The stone has no game UV bake or Unreal import test.</p>
+<p>Each full frame uses 800 × 1,200 pixels at 32 samples in Cycles with OptiX. Close-ups are 840 × 1,065 pixel regions of a 2,000 × 3,000 render. The C baseline is a matched rerender of the v1.6 finish. It differs by at most one 8-bit level from the earlier full frames.</p></div>
+<div><table><caption>Same photograph, before and after</caption><thead><tr><th>Measurement</th><th>Before</th><th>After</th></tr></thead>
+<tbody><tr><td>Broad variation</td><td>16.4%</td><td>6.4%</td></tr><tr><td>12 px patch pairs</td><td>16</td><td>12</td></tr><tr><td>24 px patch pairs</td><td>3</td><td>2</td></tr><tr><td>48 px patch pairs</td><td>1</td><td>0</td></tr><tr><td>Material checks</td><td>15 / 15</td><td>15 / 15</td></tr></tbody></table>
+<p>Broad variation divides the range of a blurred luminance field by mean luminance. Mineral colour can affect it. The patch search uses a 384 px grid and a correlation threshold of 0.84. These are leads for inspection. Roughness and ambient occlusion had too little signal to confirm alignment.</p></div>
+</section>
+</main>
+<footer id="sources"><div class="wrap">
+<div><p class="kicker">Source notes</p><h2>From scan to render</h2><a href="../index.html">← Return to the build</a></div>
+<div><p>B and E use Charlotte Baglioni’s <a href="https://polyhaven.com/a/granite_tile_03">Granite Tile 03</a> (<a href="https://polyhaven.com/license">CC0</a>). C uses Tomwsulcer’s <a href="https://commons.wikimedia.org/wiki/File:Granite_slab_up_close.jpg">Granite slab up close</a> (CC0).</p>
+<p>D and E use local SDXL Base 1.0 under <a href="https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md">CreativeML Open RAIL++-M</a>. The previews contain no weights or original texture files. The correction uses <a href="https://opencv.org/license/">OpenCV</a>.</p>
+<p>Original guide and code · <a href="https://github.com/jacky4869/amichong-blender-pro">amichong Blender Pro</a> · GPL-3.0-or-later</p></div>
+</div></footer>
+</body>
+</html>
